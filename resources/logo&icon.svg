@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <style>
+      .bg {
+        fill: var(--logo-bg, #1C1D21);
+        stroke: var(--logo-border, #54565B);
+        stroke-width: 7;
+      }
+      .accent {
+        fill: var(--logo-accent, #FF9500);
+      }
+      .accent-stroke {
+        stroke: var(--logo-accent, #FF9500);
+      }
+      .fg {
+        fill: var(--logo-fg, #FFFFFF);
+      }
+      .fg-stroke {
+        stroke: var(--logo-fg, #FFFFFF);
+      }
+      .ring {
+        fill: none;
+        stroke-width: 9;
+      }
+      .stem {
+        stroke-width: 26;
+        stroke-linecap: butt;
+      }
+    </style>
+
+    
+    <mask id="play-cutout">
+      <rect width="512" height="512" fill="white" />
+      <path d="M 204 184 Q 204 164 221 174.6 L 335 245.4 Q 352 256 335 266.6 L 221 337.4 Q 204 348 204 328 Z" fill="black" stroke="black" stroke-width="28" stroke-linejoin="round" />
+    </mask>
+  </defs>
+
+  
+  <rect x="44" y="44" width="424" height="424" rx="92" ry="92" class="bg" />
+
+  
+  <g mask="url(#play-cutout)">
+    
+    <line x1="168" y1="168" x2="256" y2="256" class="stem fg-stroke" />
+    <line x1="344" y1="344" x2="256" y2="256" class="stem fg-stroke" />
+    
+    <line x1="344" y1="168" x2="256" y2="256" class="stem accent-stroke" />
+    <line x1="168" y1="344" x2="256" y2="256" class="stem accent-stroke" />
+  </g>
+
+  
+  
+  <circle cx="140" cy="140" r="39" class="ring fg-stroke" />
+  <circle cx="140" cy="140" r="21" class="fg" />
+
+  
+  <circle cx="372" cy="372" r="39" class="ring fg-stroke" />
+  <circle cx="372" cy="372" r="21" class="fg" />
+
+  
+  <circle cx="372" cy="140" r="39" class="ring accent-stroke" />
+  <circle cx="372" cy="140" r="21" class="accent" />
+
+  
+  <circle cx="140" cy="372" r="39" class="ring accent-stroke" />
+  <circle cx="140" cy="372" r="21" class="accent" />
+
+  
+  <path class="accent" d="M 204 184 Q 204 164 221 174.6 L 335 245.4 Q 352 256 335 266.6 L 221 337.4 Q 204 348 204 328 Z" />
+
+  
+  <path class="fg" d="M 244 203
+       C 254 222 232 238 224 256
+       C 217 273 226 295 245 303
+       C 237 290 241 271 251 259
+       C 251 271 258 279 262 283
+       C 264 279 265 276 266 274
+       C 271 282 271 293 266 301
+       C 283 295 291 277 286 258
+       C 283 247 278 240 273 235
+       C 273 245 270 252 266 255
+       C 268 232 261 212 244 203 Z" />
+</svg>

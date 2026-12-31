@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <linearGradient id="orangeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFB84D"/>
+      <stop offset="55%" stop-color="#FFA31A"/>
+      <stop offset="100%" stop-color="#E67E00"/>
+    </linearGradient>
+    <linearGradient id="orangeSoft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFA31A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFA31A" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="darkPanel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A1A1A"/>
+      <stop offset="100%" stop-color="#121212"/>
+    </linearGradient>
+    <linearGradient id="sceneCool" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0C1424"/>
+    </linearGradient>
+    <linearGradient id="sceneWarm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#291709"/>
+      <stop offset="50%" stop-color="#3B1D0E"/>
+      <stop offset="100%" stop-color="#160E18"/>
+    </linearGradient>
+    <linearGradient id="sceneNeon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="48%" stop-color="#1F1630"/>
+      <stop offset="100%" stop-color="#2B160B"/>
+    </linearGradient>
+    <radialGradient id="amberRim" cx="72%" cy="28%" r="60%">
+      <stop offset="0%" stop-color="#FFA31A" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#FF6B00" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyanRim" cx="22%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#2563EB" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dotGrid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#222222"/>
+    </pattern>
+    <filter id="orangeGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <marker id="arrowOrange" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 10.5 6 L 1 10.5 L 3.2 6 Z" fill="#FFA31A"/>
+    </marker>
+    
+      <clipPath id="resultClip3"><rect x="358" y="76" width="568" height="354" rx="12"/></clipPath>
+      <linearGradient id="vignette3" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.75"/>
+      </linearGradient>
+  </defs>
+  <!-- Outer App Canvas -->
+  <rect x="0" y="0" width="960" height="540" rx="14" fill="#0A0A0A"/>
+  <rect x="1" y="1" width="958" height="538" rx="13" fill="none" stroke="#242424" stroke-width="1.5"/>
+
+  <!-- Top Studio Mini-Header -->
+  <path d="M 1 14 Q 1 1 14 1 L 946 1 Q 959 1 959 14 L 959 47 L 1 47 Z" fill="#121212"/>
+  <line x1="1" y1="47" x2="959" y2="47" stroke="#262626" stroke-width="1"/>
+
+  <!-- Brand Logo Pill -->
+  <g transform="translate(16, 11)">
+    <text x="0" y="18" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="15.5" font-weight="800" fill="#FFFFFF" letter-spacing="0.4">XAXiX</text>
+    <rect x="54" y="2" width="56" height="22" rx="5" fill="url(#orangeGrad)"/>
+    <text x="82" y="17" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12" font-weight="800" fill="#0A0A0A">Studio</text>
+    <rect x="122" y="5" width="54" height="16" rx="4" fill="#1B1B1B" stroke="#2A2A2A"/>
+    <text x="149" y="16.5" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#9CA3AF">ФОТО</text>
+  </g>
+
+  <!-- Mode Tabs -->
+  
+      <g>
+        <rect x="204" y="10" width="112" height="28" rx="7"
+          fill="rgba(255,163,26,0.16)"
+          stroke="#FFA31A" stroke-width="1.3"/>
+        <text x="260" y="28" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11.5"
+          font-weight="700" fill="#FFA31A">Текст → Фото</text>
+        <rect x="218" y="43" width="84" height="2.5" rx="1.2" fill="#FFA31A"/>
+      </g>
+      <g>
+        <rect x="322" y="10" width="120" height="28" rx="7"
+          fill="#181818"
+          stroke="#262626" stroke-width="1"/>
+        <text x="382" y="28" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11.5"
+          font-weight="500" fill="#9CA3AF">По референсам</text>
+        
+      </g>
+      <g>
+        <rect x="448" y="10" width="92" height="28" rx="7"
+          fill="#181818"
+          stroke="#262626" stroke-width="1"/>
+        <text x="494" y="28" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11.5"
+          font-weight="500" fill="#9CA3AF">Редактор</text>
+        
+      </g>
+      <g>
+        <rect x="546" y="10" width="134" height="28" rx="7"
+          fill="#181818"
+          stroke="#262626" stroke-width="1"/>
+        <text x="613" y="28" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11.5"
+          font-weight="500" fill="#9CA3AF">Карта персонажа</text>
+        
+      </g>
+
+  <!-- Right Header Status & Step Pill -->
+  <g transform="translate(718, 12)">
+    <rect x="0" y="0" width="124" height="24" rx="12" fill="#12211A" stroke="#10B981" stroke-opacity="0.45"/>
+    <circle cx="14" cy="12" r="4" fill="#10B981"/>
+    <text x="25" y="16" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#34D399">ComfyUI Готов</text>
+    <rect x="134" y="0" width="92" height="24" rx="12" fill="#1E170C" stroke="#FFA31A" stroke-opacity="0.65"/>
+    <text x="180" y="16" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#FFA31A">Шаг 3 из 3</text>
+  </g>
+
+  <!-- Left Settings Panel -->
+  <rect x="14" y="58" width="312" height="468" rx="10" fill="url(#darkPanel)" stroke="#262626" stroke-width="1"/>
+  
+    <!-- Ready Status Card -->
+    <rect x="28" y="76" width="284" height="66" rx="9" fill="#102119" stroke="#10B981" stroke-opacity="0.55"/>
+    <circle cx="48" cy="100" r="7" fill="#10B981"/>
+    <path d="M 44.5 100 L 47 102.5 L 52 97.5" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round"/>
+    <text x="64" y="104" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#34D399">Изображение готово</text>
+    <text x="64" y="123" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5" fill="#9CA3AF">Qwen Image 2.1 • 1344×768 • 12.4 сек</text>
+
+    <!-- Prompt Summary -->
+    <text x="28" y="168" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#6B7280">ИСПОЛЬЗОВАННЫЙ ПРОМПТ</text>
+    <rect x="28" y="178" width="284" height="84" rx="8" fill="#101010" stroke="#262626"/>
+    <text x="40" y="198" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11" fill="#D1D5DB">Кинематографичный портрет</text>
+    <text x="40" y="216" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11" fill="#D1D5DB">девушки в кожаной куртке,</text>
+    <text x="40" y="234" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11" fill="#D1D5DB">ночной дождь, контровой свет</text>
+    <text x="40" y="252" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10" fill="#6B7280">Seed: 48291044 • Автосохранено</text>
+
+    <!-- Next Step Tips -->
+    <text x="28" y="292" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#6B7280">СЛЕДУЮЩИЕ ДЕЙСТВИЯ</text>
+    <rect x="28" y="302" width="284" height="148" rx="8" fill="#161616" stroke="#262626"/>
+    <text x="42" y="326" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#FFA31A">1. Повысьте чёткость 2×</text>
+    <text x="42" y="344" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5" fill="#9CA3AF">Nomos / SeedVR2 добавит текстуру</text>
+    <text x="42" y="360" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5" fill="#9CA3AF">кожи, волос и деталей до 2K–4K.</text>
+    <line x1="42" y1="376" x2="298" y2="376" stroke="#262626"/>
+    <text x="42" y="398" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">2. Передайте дальше в 1 клик</text>
+    <text x="42" y="416" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5" fill="#9CA3AF">Отправьте кадр сразу в Редактор</text>
+    <text x="42" y="432" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5" fill="#9CA3AF">или оживите в разделе Видео.</text>
+
+    <rect x="28" y="468" width="284" height="40" rx="8" fill="#1C1C1C" stroke="#303030"/>
+    <text x="170" y="492" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#D1D5DB">Сгенерировать ещё вариант</text>
+  
+
+  <!-- Right Canvas Workspace -->
+  <rect x="338" y="58" width="608" height="468" rx="10" fill="#0E0E0E" stroke="#262626" stroke-width="1"/>
+  <rect x="339" y="59" width="606" height="466" rx="9" fill="url(#dotGrid)" opacity="0.75"/>
+  
+    <!-- Finished Cinematic Portrait Frame -->
+    <g clip-path="url(#resultClip3)">
+      <rect x="358" y="76" width="568" height="354" rx="12" fill="url(#sceneNeon)"/>
+      <rect x="358" y="76" width="568" height="354" fill="url(#amberRim)"/>
+      <rect x="358" y="76" width="568" height="354" fill="url(#cyanRim)"/>
+      <!-- Rich Bokeh & City Lights -->
+      <circle cx="420" cy="145" r="32" fill="#38BDF8" opacity="0.22"/>
+      <circle cx="472" cy="195" r="18" fill="#FFA31A" opacity="0.28"/>
+      <circle cx="855" cy="140" r="38" fill="#FFA31A" opacity="0.26"/>
+      <circle cx="810" cy="215" r="20" fill="#FB7185" opacity="0.18"/>
+      <circle cx="515" cy="130" r="10" fill="#FFFFFF" opacity="0.25"/>
+      <!-- High-detail Stylized Portrait -->
+      
+    <g transform="translate(642, 290) scale(1.65)">
+      <!-- Shoulders & Jacket -->
+      <path d="M -62 118 L -52 48 Q -44 24 -18 22 L 18 22 Q 44 24 52 48 L 62 118 Z" fill="#1E1926" stroke="#FFA31A" stroke-opacity="0.5" stroke-width="1.5"/>
+      <!-- Jacket Lapels -->
+      <path d="M -24 22 L -4 62 L -32 58 Z" fill="#141418" opacity="0.9"/>
+      <path d="M 24 22 L 4 62 L 32 58 Z" fill="#141418" opacity="0.9"/>
+      <!-- Inner Shirt -->
+      <path d="M -14 24 L 14 24 L 8 68 L -8 68 Z" fill="#1F2937"/>
+      <!-- Neck -->
+      <path d="M -11 8 L 11 8 L 13 28 L -13 28 Z" fill="#DEB096"/>
+      <path d="M -11 10 Q 0 18 11 10 L 11 18 Q 0 23 -11 18 Z" fill="#000000" opacity="0.18"/>
+      <!-- Hair Back -->
+      <path d="M -30 -18 C -36 4 -34 28 -22 36 L 22 36 C 34 28 36 4 30 -18 C 28 -48 14 -60 0 -60 C -14 -60 -28 -48 -30 -18 Z" fill="#14111A"/>
+      <!-- Face -->
+      <path d="M -22 -24 C -22 -44 -12 -52 0 -52 C 12 -52 22 -44 22 -24 C 22 -4 14 14 0 16 C -14 14 -22 -4 -22 -24 Z" fill="#DEB096"/>
+      <!-- Subtle facial features -->
+      <path d="M -13 -22 Q -8 -25 -4 -22" fill="none" stroke="#2D1E1B" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M 4 -22 Q 8 -25 13 -22" fill="none" stroke="#2D1E1B" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="-8.5" cy="-16" r="2.2" fill="#1E1B24"/>
+      <circle cx="8.5" cy="-16" r="2.2" fill="#1E1B24"/>
+      <path d="M -5 2 Q 0 5 5 2" fill="none" stroke="#8C4B42" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- Hair Bangs -->
+      <path d="M -24 -26 C -22 -52 -6 -60 8 -56 C 22 -52 28 -36 25 -18 C 20 -32 10 -38 -4 -36 C -14 -34 -20 -26 -24 -18 Z" fill="#14111A"/>
+      <!-- Rim Light Highlight -->
+      <path d="M 16 -50 C 26 -38 28 -16 24 4 M 44 36 L 56 88" fill="none" stroke="#FFA31A" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+    </g>
+      <!-- Bottom Gradient Vignette -->
+      <rect x="358" y="346" width="568" height="84" fill="url(#vignette3)"/>
+    </g>
+    <rect x="358" y="76" width="568" height="354" rx="12" fill="none" stroke="#333333" stroke-width="1.4"/>
+
+    <!-- Glowing Чёткость 2× Badge (Highlighted) -->
+    
+    <g>
+      <rect x="648" y="86" width="266" height="44" rx="10" fill="#FFA31A" fill-opacity="0.08"/>
+      <rect x="648" y="86" width="266" height="44" rx="10" fill="none" stroke="#FFA31A" stroke-width="2"
+         filter="url(#orangeGlow)"/>
+    </g>
+    <rect x="652" y="90" width="258" height="36" rx="8" fill="url(#orangeGrad)" filter="url(#orangeGlow)"/>
+    <text x="781" y="112.5" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12" font-weight="800" fill="#0A0A0A">✦ Чёткость 2× (Nomos / SeedVR2)</text>
+
+    <!-- Quality Ready Chip Top Left -->
+    <rect x="372" y="92" width="128" height="26" rx="7" fill="#0A0A0A" fill-opacity="0.82" stroke="#10B981" stroke-opacity="0.7"/>
+    <text x="436" y="109" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#34D399">● Готово • 16:9</text>
+
+    <!-- Action Buttons Bar (Highlighted) -->
+    
+    <g>
+      <rect x="354" y="444" width="576" height="66" rx="10" fill="#FFA31A" fill-opacity="0.08"/>
+      <rect x="354" y="444" width="576" height="66" rx="10" fill="none" stroke="#FFA31A" stroke-width="2"
+         filter="url(#orangeGlow)"/>
+    </g>
+    <rect x="358" y="448" width="568" height="58" rx="9" fill="#151515" stroke="#2D2D2D"/>
+    
+    <g>
+      <rect x="372" y="459" width="170" height="36" rx="7"
+        fill="url(#orangeGrad)"
+        stroke="#FFB84D" stroke-width="1"/>
+      <text x="457" y="481" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif"
+        font-size="12" font-weight="800"
+        fill="#0A0A0A">✎ В Редактор</text>
+    </g>
+    
+    <g>
+      <rect x="556" y="459" width="170" height="36" rx="7"
+        fill="#1C1C1C"
+        stroke="#2E2E2E" stroke-width="1"/>
+      <text x="641" y="481" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif"
+        font-size="12" font-weight="600"
+        fill="#D1D5DB">▶ В Видео</text>
+    </g>
+    <g>
+      <rect x="740" y="459" width="172" height="36" rx="7" fill="#12211A" stroke="#10B981" stroke-width="1.2"/>
+      <text x="826" y="481" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#34D399">✓ В Галерею</text>
+    </g>
+  
+
+  <!-- Top-level Callouts / Arrows Overlay -->
+  
+    
+    <g filter="url(#orangeGlow)">
+      <circle cx="648" cy="88" r="14" fill="#0A0A0A" stroke="#FFA31A" stroke-width="2"/>
+      <circle cx="648" cy="88" r="10.5" fill="url(#orangeGrad)"/>
+      <text x="648" y="92.2" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12" font-weight="800" fill="#0A0A0A">1</text>
+    </g>
+    
+    <g filter="url(#orangeGlow)">
+      <circle cx="356" cy="448" r="14" fill="#0A0A0A" stroke="#FFA31A" stroke-width="2"/>
+      <circle cx="356" cy="448" r="10.5" fill="url(#orangeGrad)"/>
+      <text x="356" y="452.2" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12" font-weight="800" fill="#0A0A0A">2</text>
+    </g>
+  
+</svg>

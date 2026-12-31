@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E0E0E"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </linearGradient>
+    <linearGradient id="goldenSky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF9E2C"/>
+      <stop offset="55%" stop-color="#C85524"/>
+      <stop offset="100%" stop-color="#2D1420"/>
+    </linearGradient>
+    <linearGradient id="orangeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFA31A"/>
+      <stop offset="100%" stop-color="#FF7B00"/>
+    </linearGradient>
+    <filter id="orangeGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="portraitClip">
+      <rect x="606" y="108" width="308" height="196" rx="8"/>
+    </clipPath>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#bgGrad)"/>
+
+  <!-- Top Mini-Header -->
+  <rect x="0" y="0" width="960" height="46" fill="#111111"/>
+  <line x1="0" y1="46" x2="960" y2="46" stroke="#2A2A2A"/>
+  <rect x="14" y="10" width="58" height="26" rx="6" fill="#FFA31A"/>
+  <text x="43" y="28" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="800" fill="#0A0A0A" text-anchor="middle">XAXiX</text>
+  <text x="80" y="28" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Studio</text>
+
+  <rect x="148" y="8" width="560" height="30" rx="8" fill="#1B1B1B" stroke="#2A2A2A"/>
+  <text x="206" y="27" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="600" fill="#9CA3AF" text-anchor="middle">Text → Video</text>
+  <rect x="261" y="11" width="110" height="24" rx="6" fill="#FFA31A"/>
+  <text x="316" y="27" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="700" fill="#0A0A0A" text-anchor="middle">Image → Video</text>
+  <text x="424" y="27" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="600" fill="#9CA3AF" text-anchor="middle">First / Last</text>
+  <text x="534" y="27" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="600" fill="#9CA3AF" text-anchor="middle">VA Refs</text>
+  <text x="650" y="27" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="600" fill="#9CA3AF" text-anchor="middle">Remaster 2K</text>
+
+  <rect x="810" y="11" width="136" height="24" rx="12" fill="#1B1B1B" stroke="#2A2A2A"/>
+  <circle cx="826" cy="23" r="4" fill="#10B981"/>
+  <text x="838" y="27" font-family="Segoe UI, Inter, sans-serif" font-size="10.5" font-weight="600" fill="#D1D5DB">ComfyUI · Ready</text>
+
+  <!-- Left Settings Panel -->
+  <rect x="14" y="58" width="332" height="468" rx="12" fill="#141414" stroke="#2A2A2A"/>
+  <text x="28" y="82" font-family="Segoe UI, Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Image animation</text>
+  <text x="332" y="82" font-family="Segoe UI, Inter, sans-serif" font-size="10" font-weight="600" fill="#FFA31A" text-anchor="end">Step 1 of 3</text>
+
+  <rect x="26" y="96" width="308" height="126" rx="8" fill="#1B1B1B" stroke="#262626"/>
+  <text x="38" y="118" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="600" fill="#9CA3AF">Motion prompt</text>
+  <text x="38" y="142" font-family="Segoe UI, Inter, sans-serif" font-size="10.5" fill="#6B7280">Describe camera & character motion</text>
+  <text x="38" y="160" font-family="Segoe UI, Inter, sans-serif" font-size="10.5" fill="#6B7280">after loading a start frame…</text>
+
+  <rect x="26" y="236" width="308" height="92" rx="8" fill="#181818" stroke="#262626"/>
+  <text x="38" y="260" font-family="Segoe UI, Inter, sans-serif" font-size="10.5" font-weight="600" fill="#9CA3AF">Model: Singularity V2 HD (I2V)</text>
+  <text x="38" y="282" font-family="Segoe UI, Inter, sans-serif" font-size="10" fill="#6B7280">Resolution matches the frame</text>
+  <text x="38" y="304" font-family="Segoe UI, Inter, sans-serif" font-size="10" fill="#10B981">✓ Keeps face & composition</text>
+
+  <rect x="26" y="472" width="308" height="40" rx="8" fill="#2A2A2A"/>
+  <text x="180" y="497" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="700" fill="#9CA3AF" text-anchor="middle">Generate Video</text>
+
+  <!-- Right Stage Panel -->
+  <rect x="360" y="58" width="586" height="468" rx="12" fill="#141414" stroke="#2A2A2A"/>
+  <text x="378" y="82" font-family="Segoe UI, Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Starting frame</text>
+
+  <!-- Source Pills Box on Left of Stage -->
+  <rect x="378" y="102" width="166" height="214" rx="10" fill="#1B1B1B" stroke="#2A2A2A"/>
+  <text x="392" y="124" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Load from:</text>
+
+  <rect x="390" y="138" width="142" height="38" rx="8" fill="#2A1D0D" stroke="#FFA31A" stroke-width="1.3"/>
+  <text x="461" y="161.5" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="700" fill="#FFA31A" text-anchor="middle">🖼 Gallery</text>
+
+  <rect x="390" y="186" width="142" height="38" rx="8" fill="#222222" stroke="#333333"/>
+  <text x="461" y="209.5" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">📂 From Disk</text>
+
+  <rect x="390" y="234" width="142" height="38" rx="8" fill="#132922" stroke="#10B981" stroke-width="1.2"/>
+  <text x="461" y="257.5" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="700" fill="#10B981" text-anchor="middle">🎬 To Video btn</text>
+
+  <text x="461" y="298" font-family="Segoe UI, Inter, sans-serif" font-size="9.5" fill="#9CA3AF" text-anchor="middle">or Drag &amp; Drop here</text>
+
+  <!-- Curved Orange Arrow from Sources to Start Frame Slot -->
+  <path d="M548 206 C568 206, 574 206, 592 206" fill="none" stroke="#FFA31A" stroke-width="3" filter="url(#orangeGlow)"/>
+  <polygon points="588,199 600,206 588,213" fill="#FFA31A"/>
+
+  <!-- Highlighted Glowing Start Frame Slot -->
+  <rect x="598" y="96" width="324" height="226" rx="12" fill="#FFA31A" fill-opacity="0.06" stroke="#FFA31A" stroke-width="2.4" filter="url(#orangeGlow)"/>
+
+  <!-- Golden-Hour Portrait Illustration -->
+  <g clip-path="url(#portraitClip)">
+    <rect x="606" y="108" width="308" height="196" fill="url(#goldenSky)"/>
+    <!-- Sun Halo -->
+    <circle cx="852" cy="146" r="42" fill="#FFE08A" fill-opacity="0.45"/>
+    <circle cx="852" cy="146" r="20" fill="#FFF4CC"/>
+    <!-- Distant Horizon Hills -->
+    <path d="M606 254 Q690 226 780 248 T914 238 L914 304 L606 304 Z" fill="#3B1A22"/>
+    <!-- Stylized Golden-Hour Portrait Silhouette -->
+    <path d="M718 182 C718 148, 744 134, 766 142 C788 150, 796 178, 792 212 C788 232, 770 244, 756 244 C732 244, 718 214, 718 182 Z" fill="#2A1216"/>
+    <circle cx="755" cy="186" r="27" fill="#E8A986"/>
+    <path d="M728 182 C730 156, 758 148, 778 164 C788 176, 790 198, 782 216 C780 194, 772 178, 756 174 C740 172, 732 184, 728 194 Z" fill="#241013"/>
+    <!-- Warm Rim Light -->
+    <path d="M776 164 C786 176, 788 194, 781 210" fill="none" stroke="#FFD066" stroke-width="2.5"/>
+    <!-- Shoulders -->
+    <path d="M694 304 C702 258, 724 238, 755 238 C786 238, 808 258, 816 304 Z" fill="#23141E"/>
+    <path d="M784 244 C802 256, 812 278, 816 304" fill="none" stroke="#FFA31A" stroke-width="2"/>
+    <!-- Top Label -->
+    <rect x="616" y="116" width="118" height="22" rx="6" fill="#0A0A0A" fill-opacity="0.72" stroke="#FFA31A"/>
+    <text x="675" y="130.5" font-family="Segoe UI, Inter, sans-serif" font-size="10" font-weight="700" fill="#FFA31A" text-anchor="middle">Start Frame</text>
+    <!-- Ready Badge -->
+    <rect x="836" y="116" width="68" height="22" rx="6" fill="#0A0A0A" fill-opacity="0.72" stroke="#10B981"/>
+    <text x="870" y="130.5" font-family="Segoe UI, Inter, sans-serif" font-size="9.5" font-weight="700" fill="#10B981" text-anchor="middle">✓ Loaded</text>
+  </g>
+  <rect x="606" y="108" width="308" height="196" rx="8" fill="none" stroke="#FFA31A" stroke-opacity="0.5"/>
+
+  <!-- Callout Badge 1 -->
+  <circle cx="918" cy="100" r="13" fill="#FFA31A" filter="url(#orangeGlow)"/>
+  <text x="918" y="105" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="800" fill="#0A0A0A" text-anchor="middle">1</text>
+
+  <!-- Step Summary Card -->
+  <rect x="378" y="346" width="546" height="162" rx="10" fill="#1B1B1B" stroke="#2A2A2A"/>
+  <circle cx="408" cy="382" r="14" fill="#FFA31A"/>
+  <text x="408" y="387" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="800" fill="#0A0A0A" text-anchor="middle">1</text>
+  <text x="436" y="378" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Load a start frame into the slot</text>
+  <text x="436" y="398" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#9CA3AF">Supports any photo from Gallery, disk, or the To Video button</text>
+
+  <line x1="396" y1="422" x2="906" y2="422" stroke="#2A2A2A"/>
+  <text x="398" y="446" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="600" fill="#10B981">✓ Auto aspect ratio:</text>
+  <text x="580" y="446" font-family="Segoe UI, Inter, sans-serif" font-size="11" fill="#D1D5DB">16:9 / 9:16 / 1:1 matched automatically</text>
+  <text x="398" y="470" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="600" fill="#FFA31A">💡 Tip:</text>
+  <text x="458" y="470" font-family="Segoe UI, Inter, sans-serif" font-size="11" fill="#9CA3AF">A sharp, well-lit portrait yields the smoothest animation</text>
+</svg>

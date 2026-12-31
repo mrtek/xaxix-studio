@@ -1,0 +1,135 @@
+XAXiX Studio Open-Source & Responsible AI License (RAIL-style)
+Version 1.0 — Copyright (c) 2026 XAXiX Studio Contributors
+
+================================================================================
+1. SCOPE & GRANT OF LICENSE (SHELL SOURCE CODE ONLY)
+================================================================================
+This License applies EXCLUSIVELY to the original source code, user interface,
+configuration templates, and orchestration scripts of the XAXiX Studio desktop
+application shell ("the Software").
+
+Subject to your strict compliance with the Acceptable Use Policy in Section 2
+and all other terms of this License, the copyright holders grant you a
+worldwide, non-exclusive, royalty-free, revocable (upon breach of Section 2)
+license to:
+  (a) inspect, study, and audit the Software source code for security and
+      correctness;
+  (b) use, run, and build the Software locally for personal, research,
+      educational, or lawful business orchestration purposes;
+  (c) modify and redistribute the Software, or create good-faith forks,
+      provided that:
+      - this LICENSE file (including the Acceptable Use Policy) and all
+        original copyright notices are preserved intact in every copy and
+        derivative work;
+      - any modified files carry prominent notices stating the changes made;
+      - derivative works clearly distinguish themselves from the official
+        XAXiX Studio release.
+
+This License grants NO rights, ownership, or sublicenses to any third-party
+software, binaries, custom nodes, AI model weights, LoRA adapters, datasets, or
+external assets.
+
+================================================================================
+2. ACCEPTABLE USE POLICY (STRICT PROHIBITIONS)
+================================================================================
+You agree NOT to use the Software, nor assist or enable others to use the
+Software, in any manner that involves or facilitates:
+  (a) CSAM / CSAE: any child sexual abuse material, child sexual exploitation
+      or abuse, or sexualized depictions of minors (real, fictional, or
+      stylized);
+  (b) Non-Consensual Intimate Imagery & Deepfakes: generating, editing, or
+      distributing sexually explicit, intimate, or defamatory depictions of
+      real, identifiable individuals without their explicit, verifiable,
+      informed consent;
+  (c) Illegal Content & Harm: any content or activity that violates applicable
+      local, national, or international law, including harassment, stalking,
+      extortion, blackmail, doxxing, fraud, impersonation, identity theft,
+      malware distribution, or incitement to violence or self-harm;
+  (d) Disinformation & Manipulation: deceptive manipulation intended to cause
+      public harm, election interference, financial fraud, or fabricated
+      evidence;
+  (e) Rights Infringement: unauthorized use of copyrighted works, trademarks,
+      or biometric likenesses where prohibited by law;
+  (f) License Circumvention: bypassing technical or legal restrictions imposed
+      by third-party model rightsholders.
+
+Violation of this Acceptable Use Policy automatically terminates your rights
+under this License.
+
+================================================================================
+3. SEPARATION OF RIGHTS — THIRD-PARTY MODELS, LORAS & BINARIES
+================================================================================
+XAXiX Studio is a local orchestration shell. It does NOT bundle, host, or
+redistribute third-party AI model weights, LoRA checkpoints, or third-party
+runtime binaries inside its source license.
+
+When you choose to download or load third-party components (such as ComfyUI,
+llama.cpp, whisper.cpp, FFmpeg, custom nodes, diffusion/video/LLM/vision
+models, or LoRA adapters), you download them directly from their respective
+upstream sources and accept their individual licenses.
+
+See THIRD_PARTY_NOTICES.md for the audited catalog of third-party components,
+custom nodes, models, and LoRAs, including explicit warnings for copyleft
+(GPL-3.0 / AGPL-3.0) and non-commercial / research-only licenses.
+
+================================================================================
+4. GENERATED OUTPUTS & COMMERCIAL USE
+================================================================================
+The rights to use, publish, distribute, or commercially exploit images, videos,
+audio, masks, or text generated locally using XAXiX Studio ("Outputs") are
+governed SOLELY by the license of the specific model(s), LoRA adapter(s), and
+auxiliary checkpoint(s) used to produce them — NOT by this Software license.
+
+Specifically:
+  - If a model, checkpoint, or LoRA is licensed as Non-Commercial, Research
+    Only, or subject to revenue/territory caps, you MUST comply with those
+    restrictions for both the weights and any resulting Outputs.
+  - Concrete examples identified in our audit (non-exhaustive; see
+    THIRD_PARTY_NOTICES.md for the full table):
+      * FLUX.2-klein-9B (Black Forest Labs) — FLUX Non-Commercial License
+        (non-commercial/research use only; separate license required for
+        commercial use).
+      * Qwen-Image-2.1 (Alibaba/Qwen) — Qwen Research License Agreement
+        (research/evaluation only; NOT Apache 2.0).
+      * fashn-human-parser (FASHN AI / NVIDIA SegFormer) — inherits NVIDIA
+        Source Code License for SegFormer (non-commercial / research
+        restrictions apply).
+      * Ideogram 4.6 Dev — Ideogram 4.6 Non-Commercial License (commercial use
+        prohibited above US $1M annual revenue or as a hosted API/service).
+      * MiniMax H3 — MiniMax H3 Community License Agreement (territorial
+        exclusions apply: EU, UK, Republic of Korea, USA; separate license
+        required for hosted services or >$1M annual revenue on applicable
+        variants).
+      * YOLOv11-seg fine-tunes (e.g., kitsumed/yolov11m_seg-2d-censorship-
+        detection) — Ultralytics AGPL-3.0 copyleft (or paid Enterprise
+        License).
+      * Community checkpoints and LoRAs from Hugging Face / Civitai — each
+        governed by its own model card license; where unverified, commercial
+        use must NOT be assumed.
+
+You are solely responsible for checking the license of every model, LoRA, and
+input asset you use before any commercial or public deployment.
+
+================================================================================
+5. DISCLAIMER OF WARRANTY ("AS IS") & LIMITATION OF LIABILITY
+================================================================================
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NONINFRINGEMENT.
+
+XAXiX Studio executes strictly locally on the user's own hardware. The authors,
+maintainers, and contributors have NO visibility into, access to, or control
+over the prompts, inputs, models, LoRAs, workflows, or Outputs processed on a
+user's machine.
+
+IN NO EVENT SHALL THE AUTHORS, MAINTAINERS, OR COPYRIGHT HOLDERS BE LIABLE FOR
+ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT,
+OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE, THE USE
+OR INABILITY TO USE THE SOFTWARE, USER ACTIONS, THIRD-PARTY MODEL WEIGHTS, OR
+ANY LOCALLY GENERATED CONTENT.
+
+================================================================================
+6. SEVERABILITY & GOVERNING NOTICE
+================================================================================
+If any provision of this License is held to be unenforceable or invalid, the
+remaining provisions shall remain in full force and effect.

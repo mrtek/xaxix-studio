@@ -1,0 +1,375 @@
+{
+  "4": {
+    "inputs": {
+      "text": [
+        "27",
+        0
+      ],
+      "clip": [
+        "18",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Positive Prompt",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.0"
+    }
+  },
+  "5": {
+    "inputs": {
+      "text": "no text",
+      "clip": [
+        "18",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Negative Prompt",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.0"
+    }
+  },
+  "7": {
+    "inputs": {
+      "unet_name": "SICK_OLLIE_Krea2-nvfp4.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.0"
+    }
+  },
+  "8": {
+    "inputs": {
+      "clip_name": "Huihui-Qwen3-VL-4B-Instruct-abliterated-fp8_scaled.safetensors",
+      "type": "krea2",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.0"
+    }
+  },
+  "9": {
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.0"
+    }
+  },
+  "11": {
+    "inputs": {
+      "seed": 263363776185037,
+      "steps": 9,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "beta",
+      "denoise": 1,
+      "model": [
+        "18",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "36",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.0"
+    }
+  },
+  "12": {
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "9",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.0"
+    }
+  },
+  "13": {
+    "inputs": {
+      "filename_prefix": "ComfyUI",
+      "images": [
+        "39",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.0"
+    }
+  },
+  "18": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "lora_1": {
+        "on": false,
+        "lora": "real_3d_krea2_loraholic.safetensors",
+        "strength": -1.5
+      },
+      "lora_2": {
+        "on": true,
+        "lora": "Krea2_HMNSFW_AIO.safetensors",
+        "strength": 1
+      },
+      "lora_3": {
+        "on": false,
+        "lora": "krea2_nud3.safetensors",
+        "strength": 1.3
+      },
+      "lora_4": {
+        "on": true,
+        "lora": "RealismSlider-v1.safetensors",
+        "strength": 1.4
+      },
+      "lora_5": {
+        "on": false,
+        "lora": "Bondage_AIO_-_Krea_2_epoch_10 (1).safetensors",
+        "strength": 1
+      },
+      "lora_6": {
+        "on": false,
+        "lora": "k_bulldoganal.safetensors",
+        "strength": 0.8
+      },
+      "lora_7": {
+        "on": false,
+        "lora": "anal_helper_krea2_loraholic.safetensors",
+        "strength": 1
+      },
+      "lora_8": {
+        "on": false,
+        "lora": "Krea2penetrationcontrolV4.safetensors",
+        "strength": 1
+      },
+      "lora_9": {
+        "on": false,
+        "lora": "k_painexpression.safetensors",
+        "strength": 1
+      },
+      "lora_10": {
+        "on": false,
+        "lora": "pussy_helper_v02beta.safetensors",
+        "strength": 0.9
+      },
+      "lora_11": {
+        "on": false,
+        "lora": "CockAndBall2.safetensors",
+        "strength": 0.4
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "7",
+        0
+      ],
+      "clip": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "Power Lora Loader (rgthree)",
+      "cnr_id": "rgthree-comfy",
+      "ver": "bc48c6aaeca87bedbc14245d89f9bc6be37a630e"
+    }
+  },
+  "27": {
+    "inputs": {
+      "model_name": "Huihui-Qwen3-VL-4B-Instruct-abliterated",
+      "quantization": "4-bit (VRAM-friendly)",
+      "attention_mode": "auto",
+      "use_torch_compile": false,
+      "device": "auto",
+      "prompt_text": "Девушка на футуристическом мотоцикле едет в пустыне с песком красноватого оттенка. На небе два солнца и огромная планета с кольцом, так как действие происходит на обитаемом спутнике планеты - газового гиганта в системе с двойной звездой.",
+      "enhancement_style": "📝 Enhance",
+      "custom_system_prompt": "Translate and expand the user's request into a clean, literal English image generation prompt. Describe only concrete visual details: subject, pose, clothing, lighting, camera angle, and environment. Do NOT add poetic metaphors, glowing particles, sparkles, fireflies, magic dust, lens distortions, glitches, borders, or artifacts along the edges unless explicitly requested by the user. Output only the final prompt text.",
+      "max_tokens": 256,
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "repetition_penalty": 1.1,
+      "keep_model_loaded": false,
+      "seed": 1074191259
+    },
+    "class_type": "AILab_QwenVL_PromptEnhancer",
+    "_meta": {
+      "title": "QwenVL Prompt Enhancer",
+      "cnr_id": "comfyui-qwenvl",
+      "ver": "2.3.2"
+    }
+  },
+  "29": {
+    "inputs": {
+      "source": [
+        "27",
+        0
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "Preview as Text",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.0"
+    }
+  },
+  "32": {
+    "inputs": {
+      "upscale_model": [
+        "34",
+        0
+      ],
+      "image": [
+        "12",
+        0
+      ]
+    },
+    "class_type": "ImageUpscaleWithModel",
+    "_meta": {
+      "title": "Upscale Image (using Model)",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.0"
+    }
+  },
+  "34": {
+    "inputs": {
+      "model_name": "RealESRGAN_x4plus.pth"
+    },
+    "class_type": "UpscaleModelLoader",
+    "_meta": {
+      "title": "Load Upscale Model",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.0"
+    }
+  },
+  "35": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "scale_by": 0.5,
+      "image": [
+        "32",
+        0
+      ]
+    },
+    "class_type": "ImageScaleBy",
+    "_meta": {
+      "title": "Upscale Image By",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.0"
+    }
+  },
+  "36": {
+    "inputs": {
+      "aspect_ratio": "16:9",
+      "resolution": "1792 x 1024 (Krea2 Максимум)",
+      "batch_size": 1
+    },
+    "class_type": "Krea2MinimaxResolution",
+    "_meta": {
+      "title": "Krea 2 / Minimax H3 Resolution"
+    }
+  },
+  "37": {
+    "inputs": {
+      "pixels": [
+        "35",
+        0
+      ],
+      "vae": [
+        "9",
+        0
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE Encode",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.0"
+    }
+  },
+  "38": {
+    "inputs": {
+      "seed": 1099882124796212,
+      "steps": 6,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "beta",
+      "denoise": 0.35,
+      "model": [
+        "18",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "37",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.0"
+    }
+  },
+  "39": {
+    "inputs": {
+      "samples": [
+        "38",
+        0
+      ],
+      "vae": [
+        "9",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.0"
+    }
+  }
+}

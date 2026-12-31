@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="rgb(var(--brand-accent, 255 144 0))"/>
+      <stop offset="100%" stop-color="rgb(var(--brand-accent-hover, 224 126 0))"/>
+    </linearGradient>
+    <linearGradient id="maskScene" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E1814"/>
+      <stop offset="55%" stop-color="#2A1F18"/>
+      <stop offset="100%" stop-color="#141418"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer App Canvas -->
+  <rect x="0" y="0" width="960" height="540" rx="14" fill="rgb(var(--brand-black, 0 0 0))"/>
+  <rect x="1" y="1" width="958" height="538" rx="13" fill="none" stroke="rgb(var(--brand-border, 54 54 54))" stroke-width="1.5"/>
+
+  <!-- Top Header -->
+  <path d="M 1 14 Q 1 1 14 1 L 946 1 Q 959 1 959 14 L 959 48 L 1 48 Z" fill="rgb(var(--brand-card, 27 27 27))"/>
+  <line x1="1" y1="48" x2="959" y2="48" stroke="rgb(var(--brand-border, 54 54 54))" stroke-width="1"/>
+  <g transform="translate(16, 12)">
+    <text x="0" y="17" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="15" font-weight="800" fill="var(--brand-fg, #FFFFFF)">XAXiX</text>
+    <rect x="54" y="1" width="56" height="22" rx="5" fill="url(#accentGrad)"/>
+    <text x="82" y="16" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12" font-weight="800" fill="var(--brand-on-accent, #000000)">Studio</text>
+  </g>
+  <rect x="148" y="10" width="150" height="28" rx="7" fill="rgb(var(--brand-accent, 255 144 0) / 0.16)" stroke="rgb(var(--brand-accent, 255 144 0))" stroke-width="1.3"/>
+  <text x="223" y="28" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="rgb(var(--brand-accent, 255 144 0))">Замена персонажа</text>
+  <rect x="814" y="11" width="130" height="26" rx="13" fill="rgb(var(--brand-accent, 255 144 0) / 0.15)" stroke="rgb(var(--brand-accent, 255 144 0) / 0.5)"/>
+  <text x="879" y="28" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="rgb(var(--brand-accent, 255 144 0))">ШАГ 3 ИЗ 4</text>
+
+  <!-- LEFT PANEL: Mask Settings -->
+  <rect x="20" y="64" width="290" height="456" rx="12" fill="rgb(var(--brand-card, 27 27 27))" stroke="rgb(var(--brand-accent, 255 144 0) / 0.6)" stroke-width="1.4"/>
+  <text x="36" y="90" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12" font-weight="800" fill="var(--brand-fg, #FFFFFF)">4. МАСКА СИЛУЭТА</text>
+
+  <rect x="36" y="104" width="258" height="34" rx="8" fill="url(#accentGrad)"/>
+  <text x="165" y="125" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12" font-weight="800" fill="var(--brand-on-accent, #000000)">Проверить маску</text>
+
+  <text x="36" y="162" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="rgb(var(--brand-muted, 153 153 153))">Кого искать в кадре</text>
+  <rect x="36" y="172" width="60" height="24" rx="5" fill="rgb(var(--brand-accent, 255 144 0) / 0.18)" stroke="rgb(var(--brand-accent, 255 144 0))"/>
+  <text x="66" y="188" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="rgb(var(--brand-accent, 255 144 0))">Человек</text>
+  <rect x="102" y="172" width="62" height="24" rx="5" fill="rgb(var(--brand-input, 41 41 41))" stroke="rgb(var(--brand-border, 54 54 54))"/>
+  <text x="133" y="188" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10" fill="rgb(var(--brand-muted, 153 153 153))">Женщина</text>
+  <rect x="170" y="172" width="62" height="24" rx="5" fill="rgb(var(--brand-input, 41 41 41))" stroke="rgb(var(--brand-border, 54 54 54))"/>
+  <text x="201" y="188" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10" fill="rgb(var(--brand-muted, 153 153 153))">Мужчина</text>
+
+  <text x="36" y="222" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="rgb(var(--brand-muted, 153 153 153))">Дополнительные части</text>
+  <rect x="36" y="232" width="60" height="24" rx="5" fill="rgb(var(--brand-input, 41 41 41))" stroke="rgb(var(--brand-border, 54 54 54))"/>
+  <text x="66" y="248" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10" fill="rgb(var(--brand-muted, 153 153 153))">Руки</text>
+  <rect x="102" y="232" width="60" height="24" rx="5" fill="rgb(var(--brand-input, 41 41 41))" stroke="rgb(var(--brand-border, 54 54 54))"/>
+  <text x="132" y="248" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10" fill="rgb(var(--brand-muted, 153 153 153))">Обувь</text>
+  <rect x="168" y="232" width="60" height="24" rx="5" fill="rgb(var(--brand-accent, 255 144 0) / 0.18)" stroke="rgb(var(--brand-accent, 255 144 0))"/>
+  <text x="198" y="248" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="rgb(var(--brand-accent, 255 144 0))">Выкл</text>
+
+  <!-- Sliders -->
+  <text x="36" y="282" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5" fill="rgb(var(--brand-muted, 153 153 153))">Чувствительность поиска</text>
+  <text x="294" y="282" text-anchor="end" font-family="Consolas, monospace" font-size="10.5" fill="var(--brand-fg, #FFFFFF)">0.35</text>
+  <rect x="36" y="292" width="258" height="5" rx="2.5" fill="rgb(var(--brand-border, 54 54 54))"/>
+  <rect x="36" y="292" width="118" height="5" rx="2.5" fill="url(#accentGrad)"/>
+  <circle cx="154" cy="294.5" r="6" fill="rgb(var(--brand-accent, 255 144 0))"/>
+
+  <text x="36" y="328" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5" fill="rgb(var(--brand-muted, 153 153 153))">Запас над головой</text>
+  <text x="294" y="328" text-anchor="end" font-family="Consolas, monospace" font-size="10.5" fill="var(--brand-fg, #FFFFFF)">15%</text>
+  <rect x="36" y="338" width="258" height="5" rx="2.5" fill="rgb(var(--brand-border, 54 54 54))"/>
+  <rect x="36" y="338" width="84" height="5" rx="2.5" fill="url(#accentGrad)"/>
+  <circle cx="120" cy="340.5" r="6" fill="rgb(var(--brand-accent, 255 144 0))"/>
+
+  <!-- Legend Box -->
+  <rect x="36" y="370" width="258" height="132" rx="10" fill="rgb(var(--brand-input, 41 41 41))" stroke="rgb(var(--brand-border, 54 54 54))"/>
+  <text x="48" y="392" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5" font-weight="800" fill="var(--brand-fg, #FFFFFF)">Инструменты правки маски:</text>
+  <circle cx="54" cy="414" r="5" fill="#22C55E"/>
+  <text x="66" y="418" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5" fill="var(--brand-fg, #FFFFFF)">Герой (+) — клик по нужному человеку</text>
+  <circle cx="54" cy="442" r="5" fill="#EF4444"/>
+  <text x="66" y="446" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5" fill="var(--brand-fg, #FFFFFF)">Убрать (−) — исключить лишнего</text>
+  <rect x="49" y="465" width="10" height="10" rx="2" fill="none" stroke="rgb(var(--brand-accent, 255 144 0))" stroke-width="1.5"/>
+  <text x="66" y="474" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5" fill="var(--brand-fg, #FFFFFF)">Ластик / Рамка — убрать фон</text>
+
+  <!-- RIGHT PANEL: Mask Editor Preview -->
+  <rect x="326" y="64" width="614" height="456" rx="12" fill="rgb(var(--brand-card, 27 27 27))" stroke="rgb(var(--brand-border, 54 54 54))" stroke-width="1.2"/>
+
+  <!-- Preview Tabs -->
+  <rect x="342" y="76" width="84" height="24" rx="6" fill="rgb(var(--brand-input, 41 41 41))"/>
+  <text x="384" y="92" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5" fill="rgb(var(--brand-muted, 153 153 153))">Исходник</text>
+  <rect x="432" y="76" width="124" height="24" rx="6" fill="url(#accentGrad)"/>
+  <text x="494" y="92" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5" font-weight="800" fill="var(--brand-on-accent, #000000)">Маска (манекен)</text>
+
+  <!-- Interactive Mask Toolbar -->
+  <rect x="342" y="108" width="582" height="34" rx="8" fill="rgb(var(--brand-input, 41 41 41))" stroke="rgb(var(--brand-border, 54 54 54))"/>
+  <rect x="350" y="114" width="76" height="22" rx="5" fill="rgba(34,197,94,0.18)" stroke="#22C55E"/>
+  <text x="388" y="129" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#4ADE80">● Герой (1)</text>
+  <rect x="432" y="114" width="80" height="22" rx="5" fill="rgba(239,68,68,0.18)" stroke="#EF4444"/>
+  <text x="472" y="129" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#F87171">● Убрать (1)</text>
+  <rect x="518" y="114" width="60" height="22" rx="5" fill="rgb(var(--brand-card, 27 27 27))" stroke="rgb(var(--brand-border, 54 54 54))"/>
+  <text x="548" y="129" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10" fill="rgb(var(--brand-muted, 153 153 153))">Рамка</text>
+  <rect x="584" y="114" width="62" height="22" rx="5" fill="rgb(var(--brand-card, 27 27 27))" stroke="rgb(var(--brand-border, 54 54 54))"/>
+  <text x="615" y="129" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10" fill="rgb(var(--brand-muted, 153 153 153))">Ластик</text>
+  <rect x="812" y="114" width="104" height="22" rx="5" fill="url(#accentGrad)"/>
+  <text x="864" y="129" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10" font-weight="800" fill="var(--brand-on-accent, #000000)">Проверить маску</text>
+
+  <!-- Video Frame with 2 People: Left Masked Grey + Green Dot, Right Unmasked + Red Dot -->
+  <rect x="342" y="152" width="582" height="314" rx="10" fill="url(#maskScene)" stroke="rgb(var(--brand-border, 54 54 54))"/>
+
+  <!-- Left Person (TARGET — covered with grey mannequin mask!) -->
+  <path d="M 455 464 L 478 292 Q 520 268 562 292 L 585 464 Z" fill="#C4C8CE"/>
+  <ellipse cx="520" cy="232" rx="34" ry="40" fill="#D1D5DB"/>
+  <!-- Green Positive Point -->
+  <circle cx="520" cy="238" r="11" fill="#22C55E" stroke="#FFFFFF" stroke-width="2.5"/>
+  <text x="520" y="242" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12" font-weight="900" fill="#FFFFFF">+</text>
+  <rect x="448" y="170" width="144" height="22" rx="5" fill="rgba(0,0,0,0.72)" stroke="#22C55E"/>
+  <text x="520" y="185" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#4ADE80">Серый силуэт = замена</text>
+
+  <!-- Right Person (BACKGROUND — excluded with Red Dot!) -->
+  <circle cx="770" cy="252" r="24" fill="#B88766"/>
+  <path d="M 728 464 L 742 300 Q 770 286 798 300 L 812 464 Z" fill="#64748B"/>
+  <!-- Red Negative Point -->
+  <circle cx="770" cy="282" r="11" fill="#EF4444" stroke="#FFFFFF" stroke-width="2.5"/>
+  <text x="770" y="286" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="14" font-weight="900" fill="#FFFFFF">−</text>
+  <rect x="698" y="196" width="144" height="22" rx="5" fill="rgba(0,0,0,0.72)" stroke="#EF4444"/>
+  <text x="770" y="211" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#F87171">Не трогаем (исключён)</text>
+
+  <!-- Bottom scrubber -->
+  <rect x="342" y="478" width="582" height="28" rx="6" fill="rgb(var(--brand-input, 41 41 41))"/>
+  <rect x="378" y="489" width="490" height="5" rx="2.5" fill="rgb(var(--brand-border, 54 54 54))"/>
+  <rect x="378" y="489" width="210" height="5" rx="2.5" fill="url(#accentGrad)"/>
+  <circle cx="588" cy="491.5" r="6" fill="rgb(var(--brand-accent, 255 144 0))"/>
+</svg>

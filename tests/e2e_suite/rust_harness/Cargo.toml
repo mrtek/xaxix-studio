@@ -1,0 +1,13 @@
+[package]
+name = "xaxix_e2e_harness"
+version = "0.1.0"
+edition = "2021"
+description = "Isolated E2E test harness bridge invoking xaxix_studio_lib public APIs"
+
+[dependencies]
+xaxix_studio_lib = { package = "xaxix-studio", path = "../../../src-tauri" }
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+uuid = { version = "1.10", features = ["v4"] }
+base64 = "0.22"

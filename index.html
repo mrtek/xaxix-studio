@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <title>XAXiX Studio</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("xaxix_studio_theme") || "ph-dark";
+          var isLight = t === "xh-light" || t === "classic-light";
+          document.documentElement.dataset.theme = t;
+          document.documentElement.dataset.colorMode = isLight ? "light" : "dark";
+          if (isLight) document.documentElement.classList.remove("dark");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-brand-black text-white selection:bg-brand-accent selection:text-black antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

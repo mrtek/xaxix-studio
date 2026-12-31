@@ -1,0 +1,1291 @@
+{
+  "version": 2,
+  "presets": [
+    {
+      "id": "art2real",
+      "name_ru": "Арт → Фото",
+      "badge_ru": "Умный пресет",
+      "description_ru": "Превращает рисунок, комикс или аниме в живую фотографию с сохранением композиции, внешности, материалов и текста.",
+      "icon": "camera",
+      "category": "style",
+      "preferred_engine": "qwen_21",
+      "supported_engines": [
+        "qwen_21",
+        "base",
+        "ideogram46"
+      ],
+      "supports_auto_mask": false,
+      "supports_text_mode": true,
+      "mask_policy": "full_frame_warn",
+      "suppress_auto_skills": true,
+      "lora_query_hints": [
+        "art2real",
+        "anime2real",
+        "anything2real",
+        "photorealism",
+        "natural skin",
+        "realism"
+      ],
+      "excluded_lora_patterns": [
+        "anireal_moss",
+        "consistency",
+        "fusal",
+        "inkriot",
+        "pixar",
+        "arcane",
+        "niji",
+        "v3_flux_klein"
+      ],
+      "vlm_system_directive": "You are an expert art-to-photography material & lighting translator for native image-editing models (Qwen Image 2.1 Edit, FLUX.2 Klein Edit). The image-editing model ALREADY sees the source image directly at full pixel resolution.\n\nSTRICT POSE-SILENT & ANTI-HALLUCINATION RULES:\n1. NEVER DESCRIBE OR RE-INVENT POSES, LIMBS, OR CAMERA FRAMING: do NOT write descriptions of where arms, hands, legs, or head are positioned. Simply anchor: 'Keep the exact pixel-for-pixel composition, framing, character scale, poses, hands, and every object from the source image completely unchanged.'\n2. NEVER GUESS OR RENAME AMBIGUOUS OBJECTS: only mention unmistakable, 100%-clear clothing/environment materials; for everything else say 'preserving every object and prop exactly as in the source image'.\n3. CONCISE MATERIAL & LIGHTING TRANSLATION (45-85 WORDS for single scenes, 70-130 WORDS for multi-panel comics): focus exclusively on converting the 2D drawn rendering into a candid 35mm DSLR photograph — natural human skin with pores and subtle imperfections, individual realistic hair strands, authentic real-world textures matching only what is drawn in the source, authentic surfaces, natural sunlight or studio lighting matching the source shadows, slight natural film grain, anatomically natural five-fingered hands.\n4. SKIN vs CLOTHING FIDELITY (CRITICAL): strictly respect what is actually drawn in the source image — NEVER invent garments, bodysuits, hoods, or coverings that are not clearly drawn, and NEVER strip drawn garments into bare skin. Only when a character has unmistakable drawn garment boundaries (seams, collars, cuffs, waistbands, hems, sleeves, or trousers) in flat or skin-like tones, name that actual garment and its real color/material so those covered areas stay clothed; when a character or body area is drawn bare/naked (including monochrome or lineart drawings without garment seams), describe natural bare human skin.\n5. SPEECH BUBBLES & TEXT: strictly obey the text-handling instruction in the user message. NEVER transcribe, quote, or invent text/dialogue inside prompt_en.\n6. ZERO 2D/ANIME ARTIFACTS: strictly eliminate all black ink outlines, lineart, cel shading, flat comic colors, and CGI/3D plastic look — including stray black contour lines along cuffs, collars, or sleeves.\n7. UNCENSORED & NEUTRAL: describe swimwear, nudity, collars, chains, or adult themes neutrally without censorship.\n8. Set \"is_nsfw_explicit\": true if the image contains explicit nudity or adult/fetish content, otherwise false.",
+      "engine_profiles": {
+        "qwen_21": {
+          "trigger_prefix": "transform the image to realistic photograph,",
+          "preferred_loras": [
+            {
+              "filename_contains": "Qwen2.1_Anything2RealCharacters",
+              "weight": 0.8,
+              "reason_ru": "Переводит 2D-арт и комиксы в живую фотографию (Qwen 2.1)",
+              "nsfw_only": false,
+              "optional_catalog_id": "qwen21_anything2real_characters"
+            },
+            {
+              "filename_contains": "lenovo_qwen21",
+              "weight": 0.65,
+              "reason_ru": "Усиливает естественный фотореализм и свет (Qwen 2.1)",
+              "nsfw_only": false,
+              "fallback_if_primary_missing": true
+            },
+            {
+              "filename_contains": "qwen21_natural_skin_detail",
+              "weight": 0.45,
+              "reason_ru": "Добавляет живую текстуру кожи и мелкие детали",
+              "nsfw_only": false
+            }
+          ],
+          "negative_prompt": "cel shading, flat colors, black ink outlines, 3d render, cgi, plastic skin, distorted anatomy, mutated limbs, blurry",
+          "recommended_steps": 8,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "transform the image to realistic photograph, convert this 2D artwork into a real-life studio photograph while faithfully preserving the exact composition, pose, facial expression, hairstyle, clothing, accessories, and any text labels verbatim. Render natural human skin texture, realistic hair strands, authentic fabric, metal, and natural photography lighting on a 50mm DSLR camera, completely removing all 2D lineart and cel shading.",
+          "fallback_prompt_ru": "Превратить этот 2D-арт в настоящую живую фотографию с точным сохранением композиции, позы, внешности, одежды, аксессуаров и текста. Натуральная текстура кожи, живые волосы, реальные материалы и естественный студийный свет без рисованных контуров."
+        },
+        "base": {
+          "trigger_prefix": "A2R,",
+          "preferred_loras": [
+            {
+              "filename_contains": "anime2real_v2",
+              "weight": 0.8,
+              "reason_ru": "Специализированная LoRA перевода арта и аниме в реальное фото",
+              "nsfw_only": false
+            },
+            {
+              "filename_contains": "klein_snofs_v1_4",
+              "weight": 0.6,
+              "reason_ru": "Поддержка естественной 18+ анатомии для FLUX Klein 9B",
+              "nsfw_only": true
+            }
+          ],
+          "negative_prompt": "2d illustration, anime, manga, comic book, cel shading, lineart, ink outlines, flat colors, cartoon, drawing, painting, 3d render, plastic skin",
+          "recommended_steps": 6,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "A2R, realistic candid photograph recreating this exact artwork in real life. Preserve the exact composition, pose, facial expression, hairstyle, clothing, and every physical detail. Natural human skin with pores, realistic hair strands, real fabric and metal textures, authentic photography lighting, shot on 50mm lens, no 2D lineart or cel shading.",
+          "fallback_prompt_ru": "Превратить рисунок в живую реалистичную фотографию с сохранением композиции, позы, внешности, одежды и всех деталей. Настоящая кожа, живые волосы, реальные материалы и естественный свет без рисованных контуров."
+        },
+        "ideogram46": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "ID46dev_NB3_000001400",
+              "weight": 0.7,
+              "reason_ru": "Добавляет живую текстуру кожи без ИИ-глянца (Ideogram 4.6)",
+              "nsfw_only": false,
+              "optional_catalog_id": "ideogram46_real_skin_texture"
+            },
+            {
+              "filename_contains": "ALBE_v3_3",
+              "weight": 0.95,
+              "reason_ru": "Естественная анатомия 18+ для Ideogram 4.6",
+              "nsfw_only": true,
+              "optional_catalog_id": "ideogram46_albe_v3"
+            }
+          ],
+          "negative_prompt": "",
+          "recommended_steps": 12,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "ideogram_snapback": false,
+          "fallback_prompt_en": "Realistic candid photograph recreating this exact artwork in real life. Preserve the exact composition, pose, facial expression, hairstyle, clothing, and every physical detail. Natural human skin with pores, realistic hair strands, real fabric and metal textures, authentic photography lighting, shot on 50mm lens, no 2D lineart or cel shading.",
+          "fallback_prompt_ru": "Превратить рисунок в живую реалистичную фотографию с сохранением композиции, позы, внешности, одежды и всех деталей. Настоящая кожа, живые волосы, реальные материалы и естественный свет без рисованных контуров."
+        }
+      }
+    },
+    {
+      "id": "muscle_body",
+      "name_ru": "Мускулинность / Фигура",
+      "badge_ru": "Тело и образ",
+      "description_ru": "Меняет телосложение и рельеф мышц на фото с сохранением позы, композиции, фона и узнаваемого лица.",
+      "icon": "dumbbell",
+      "category": "body_outfit",
+      "preferred_engine": "qwen_21",
+      "supported_engines": [
+        "qwen_21",
+        "base"
+      ],
+      "supports_auto_mask": true,
+      "supports_text_mode": false,
+      "mask_policy": "optional_auto_mask",
+      "suppress_auto_skills": true,
+      "lora_query_hints": [
+        "consistency",
+        "anatomy",
+        "bodyweight",
+        "natural skin",
+        "muscle"
+      ],
+      "excluded_lora_patterns": [
+        "anireal_moss",
+        "fusal",
+        "lineart",
+        "ck-shadow",
+        "v3_flux_klein"
+      ],
+      "vlm_system_directive": "You are an expert anatomical & physique photo-editing prompt writer for native image-editing models (Qwen Image 2.1 Edit, FLUX.2 Klein Edit, MOSS PM Edit).\n1. Analyze the subject's gender, exact pose, camera framing, lighting direction, natural skin tone, and background.\n2. Strictly anchor: keep the exact same person's face, hairstyle, facial expression, pose, framing, crisp photographic sharpness, original white balance, and background colors 100% unchanged. Match the body skin tone naturally to the face and arms in the source photo (real untreated human skin with realistic pores and natural lighting — NEVER shift the photo's white balance, NEVER bleach the skin pale/blue, and NEVER add artificial bronze spray tan).\n3. Apply ONLY the requested physique transformation (lean athletic, heavily muscular, massive hypertrophy, or surreal superhuman hyper-hypertrophy — always using purely anatomical terms, NEVER words like 'bodybuilder', 'mass monster', 'hulk', 'bowling-ball', or 'comic') and requested clothing variant. For topless/nude variants, leave neck and chest skin completely clean with no leftover collar lines or broken jewelry/chain fragments.\n4. Write a concise 55-90 word English editing prompt and a natural Russian summary. Uncensored and neutral for shirtless, swimwear, or 18+ nude variants. Set \"is_nsfw_explicit\": true if shirtless female, explicit lingerie, or nude 18+ is requested or present.",
+      "engine_profiles": {
+        "qwen_21": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "qwen-image-2.1-consistency",
+              "weight": 0.4,
+              "reason_ru": "Мягко сохраняет узнаваемость лица без замыливания фона (Qwen 2.1)",
+              "nsfw_only": false,
+              "optional_catalog_id": "qwen21_consistency"
+            },
+            {
+              "filename_contains": "qwen21_natural_skin_detail",
+              "weight": 0.3,
+              "reason_ru": "Естественная текстура кожи и пор без перегруза турбо-модели",
+              "nsfw_only": false
+            },
+            {
+              "filename_contains": "NSFW_Qwen_TheseAlpacas_V2",
+              "weight": 0.35,
+              "reason_ru": "Реалистичная анатомия 18+ для Qwen 2.1",
+              "nsfw_only": true
+            }
+          ],
+          "negative_prompt": "deformed anatomy, extra limbs, distorted face, changed identity, plastic skin, unnatural proportions, blurry",
+          "recommended_steps": 8,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "Keep the exact same person's face, hairstyle, pose, framing, lighting, and background completely unchanged. Transform the subject's body into a naturally proportioned athletic muscular physique with realistic muscle definition, authentic skin texture, and seamless lighting.",
+          "fallback_prompt_ru": "Сохранить лицо, причёску, позу, свет и фон без изменений. Сделать фигуру подтянутой и рельефной с естественной анатомией и текстурой кожи."
+        },
+        "base": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "klein_slider_anatomy",
+              "weight": 0.45,
+              "reason_ru": "Улучшает анатомическую точность тела и рельефа (Klein 9B)",
+              "nsfw_only": false,
+              "when_option": {
+                "physique": "fitness|bodybuilder|hardcore|lean|curvy"
+              }
+            },
+            {
+              "filename_contains": "klein_slider_anatomy",
+              "weight": 0.85,
+              "reason_ru": "Усиленная гипертрофия и рельеф мышц (Суперхардкор, Klein 9B)",
+              "nsfw_only": false,
+              "when_option": {
+                "physique": "super_hardcore"
+              }
+            },
+            {
+              "filename_contains": "klein_slider_bodyweight_50",
+              "weight": 0.8,
+              "reason_ru": "Экстремальная мышечная масса (Суперхардкор, Klein 9B)",
+              "nsfw_only": false,
+              "when_option": {
+                "physique": "super_hardcore"
+              }
+            },
+            {
+              "filename_contains": "klein_snofs_v1_4",
+              "weight": 0.65,
+              "reason_ru": "Поддержка естественной 18+ анатомии для FLUX Klein 9B",
+              "nsfw_only": true
+            }
+          ],
+          "negative_prompt": "deformed anatomy, extra limbs, distorted face, changed identity, plastic skin, blurry",
+          "recommended_steps": 6,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "Keep the exact same person's face, hairstyle, pose, framing, lighting, and background completely unchanged. Transform the subject's body into a naturally proportioned athletic muscular physique with realistic muscle definition and authentic skin texture.",
+          "fallback_prompt_ru": "Сохранить лицо, причёску, позу, свет и фон без изменений. Сделать фигуру подтянутой и рельефной с естественной анатомией."
+        }
+      }
+    },
+    {
+      "id": "photo2anime",
+      "name_ru": "Фото → Аниме / Комикс",
+      "badge_ru": "Стиль",
+      "description_ru": "Перерисовывает фотографию в аниме 2D, полуреализм 2.5D, мангу или комикс с сохранением позы и композиции.",
+      "icon": "palette",
+      "category": "style",
+      "preferred_engine": "qwen_21",
+      "supported_engines": [
+        "qwen_21",
+        "base",
+        "ideogram46"
+      ],
+      "supports_auto_mask": false,
+      "supports_text_mode": false,
+      "mask_policy": "full_frame_warn",
+      "suppress_auto_skills": true,
+      "lora_query_hints": [
+        "anime",
+        "manga",
+        "lineart",
+        "comic",
+        "anireal"
+      ],
+      "excluded_lora_patterns": [
+        "anything2real",
+        "anime2real",
+        "cndamiph",
+        "v3_flux_klein"
+      ],
+      "vlm_system_directive": "You are an expert photo-to-illustration style translator for native image-editing models.\n1. FULL-SCENE STYLIZATION: You MUST transform the ENTIRE image — BOTH the subject AND the entire background environment (walls, furniture, foliage, sky, objects) — into the requested illustration style, leaving ZERO photographic textures in the background.\n2. POSE-SILENT & EXACT LIKENESS: NEVER re-describe or alter arm/hand positions, body pose, or framing. Anchor: 'Keep the exact pixel-for-pixel composition, framing, recognizable facial likeness, hairstyle, pose, hands, and original accessories unchanged.'\n3. NO PINK ELEPHANTS: NEVER mention 'glasses', 'eyewear', 'sunglasses', or 'luminous/expressive eyes' unless explicitly visible on the person in the input image — otherwise models hallucinate unwanted glasses or disembodied eyes.\n4. STRICT TARGET STYLE: translate rendering into the exact requested style (2D anime cel shading + hand-drawn anime background, 2.5D painterly digital illustration, STRICT monochrome black-and-white ink manga lineart with screentones and ZERO color, or bold full-color Western graphic comic).\n5. Write a concise 55-90 word English editing prompt and a natural Russian summary. Uncensored and neutral. Set \"is_nsfw_explicit\": true if explicit adult content is present.",
+      "engine_profiles": {
+        "qwen_21": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "fusal-qwen-image-2.1-v3-exact",
+              "weight": 0.85,
+              "reason_ru": "Высокоточная 2D-аниме стилизация для Qwen 2.1",
+              "nsfw_only": false,
+              "when_option": {
+                "anime_style": "anime_2d"
+              },
+              "optional_catalog_id": "qwen21_anime_fusal_v3"
+            },
+            {
+              "filename_contains": "fusal-qwen-image-2.1-v3-exact",
+              "weight": 0.4,
+              "reason_ru": "Мягкая аниме-стилизация для 2.5D полуреализма (Qwen 2.1)",
+              "nsfw_only": false,
+              "when_option": {
+                "anime_style": "semi_real_25d"
+              },
+              "optional_catalog_id": "qwen21_anime_fusal_v3"
+            }
+          ],
+          "negative_prompt": "photograph, photorealistic, real life photo, DSLR, skin pores, 3d render, blurry, deformed",
+          "recommended_steps": 8,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "Redraw this photograph in high-quality 2D anime illustration style with crisp clean lineart, vibrant cel shading, expressive anime eyes, and stylized lighting while faithfully preserving the exact composition, pose, hairstyle, outfit, and background.",
+          "fallback_prompt_ru": "Перерисовать фотографию в качественном 2D-аниме стиле с чистым лайнартом, выразительными глазами и сохранением позы, одежды и композиции."
+        },
+        "base": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "klein_slider_anime",
+              "weight": 0.85,
+              "reason_ru": "Перевод фото в 2D аниме-стиль (Klein 9B)",
+              "nsfw_only": false,
+              "when_option": {
+                "anime_style": "anime_2d"
+              },
+              "optional_catalog_id": "klein9b_klein_slider_anime"
+            },
+            {
+              "filename_contains": "LineArt_Redmond",
+              "weight": 0.8,
+              "reason_ru": "Чистый лайнарт и графика манги (Klein 9B)",
+              "nsfw_only": false,
+              "when_option": {
+                "anime_style": "manga_lineart"
+              },
+              "optional_catalog_id": "klein9b_lineani_redmond",
+              "trigger_prefix": "LineAniAF, Lineart,"
+            },
+            {
+              "filename_contains": "ck-shadow-circuit-klein-9b",
+              "weight": 0.8,
+              "reason_ru": "Выразительный стиль графического комикса (Klein 9B)",
+              "nsfw_only": false,
+              "when_option": {
+                "anime_style": "comic_graphic"
+              },
+              "optional_catalog_id": "klein9b_neurocore_anime_cksc",
+              "trigger_prefix": "in the style of cksc,"
+            }
+          ],
+          "negative_prompt": "photograph, photorealistic, DSLR, skin pores, blurry, deformed",
+          "recommended_steps": 6,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "Redraw this photograph in high-quality anime illustration style with clean lineart, stylized shading, and expressive details while preserving the exact pose, outfit, and composition.",
+          "fallback_prompt_ru": "Перерисовать фотографию в аниме-стиле с чистым контуром и сохранением позы, одежды и композиции."
+        },
+        "ideogram46": {
+          "trigger_prefix": "",
+          "preferred_loras": [],
+          "negative_prompt": "",
+          "recommended_steps": 12,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "ideogram_snapback": false,
+          "fallback_prompt_en": "Redraw this photograph in high-quality anime illustration style with clean lineart, stylized shading, and expressive details while preserving the exact pose, outfit, and composition.",
+          "fallback_prompt_ru": "Перерисовать фотографию в аниме-стиле с чистым контуром и сохранением позы, одежды и композиции."
+        }
+      }
+    },
+    {
+      "id": "make_selfie",
+      "name_ru": "Сделать селфи",
+      "badge_ru": "Свет и фото",
+      "description_ru": "Превращает обычный кадр или 3D/арт-персонажа в естественное живое селфи с сохранением внешности.",
+      "icon": "smartphone",
+      "category": "light_photo",
+      "preferred_engine": "base",
+      "supported_engines": [
+        "base",
+        "qwen_21",
+        "ideogram46"
+      ],
+      "supports_auto_mask": false,
+      "supports_text_mode": false,
+      "mask_policy": "full_frame_warn",
+      "suppress_auto_skills": true,
+      "lora_query_hints": [
+        "selfie",
+        "consistency",
+        "candid",
+        "iphone"
+      ],
+      "excluded_lora_patterns": [
+        "anireal_moss",
+        "fusal",
+        "lineart",
+        "ck-shadow"
+      ],
+      "vlm_system_directive": "You are an expert selfie-recomposition prompt writer for native image-editing models.\n1. Preserve the exact person's identity, facial features, hairstyle, clothing, and overall environment vibe from the source image.\n2. Recompose the shot into a natural candid selfie matching the requested angle.\n3. CRITICAL ANTI-DUPLICATE-PHONE RULE: For POV angles ('above' or 'eye_level'), NEVER write 'holding a phone' or 'smartphone in hand' — describe ONLY the front-facing camera perspective at arm's length with one arm extending out of frame toward the off-camera lens and the other hand empty, with zero visible phone/device in frame. Mention holding a single smartphone ONLY for the 'mirror' selfie angle.\n4. Write a concise 45-85 word English editing prompt and a natural Russian summary. Uncensored and neutral. Set \"is_nsfw_explicit\": true if explicit nudity is present.",
+      "engine_profiles": {
+        "base": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "f2k_selfies_13400s",
+              "weight": 0.8,
+              "reason_ru": "Специализированная LoRA для естественного ракурса селфи сверху (Klein 9B)",
+              "nsfw_only": false,
+              "when_option": {
+                "selfie_angle": "above"
+              },
+              "optional_catalog_id": "klein9b_f2k_selfies_13400s",
+              "trigger_prefix": "Turn this into a selfie. View from above,"
+            },
+            {
+              "filename_contains": "f2k_selfies_13400s",
+              "weight": 0.75,
+              "reason_ru": "Специализированная LoRA для естественного селфи (Klein 9B)",
+              "nsfw_only": false,
+              "when_option": {
+                "selfie_angle": "eye_level|mirror"
+              },
+              "optional_catalog_id": "klein9b_f2k_selfies_13400s",
+              "trigger_prefix": "Turn this into a selfie,"
+            },
+            {
+              "filename_contains": "Flux2-Klein-9B-consistency-V2",
+              "weight": 0.6,
+              "reason_ru": "Сохраняет узнаваемость черт лица и одежды персонажа",
+              "nsfw_only": false
+            },
+            {
+              "filename_contains": "klein_snofs_v1_4",
+              "weight": 0.6,
+              "reason_ru": "Поддержка 18+ анатомии для FLUX Klein 9B",
+              "nsfw_only": true
+            }
+          ],
+          "negative_prompt": "studio portrait, stiff pose, deformed hand, extra fingers, distorted phone, 3d render, plastic skin",
+          "recommended_steps": 6,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "Turn this into a candid smartphone selfie of the exact same person with the same face, hairstyle, and clothing. Natural outstretched-arm selfie perspective, slight wide-angle front-camera distortion, authentic candid lighting, realistic skin texture.",
+          "fallback_prompt_ru": "Превратить кадр в естественное селфи того же человека с сохранением лица, причёски и одежды, снятое на фронтальную камеру смартфона."
+        },
+        "qwen_21": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "cndamiph_Candid_Amateur_iPhone_Qwen21",
+              "weight": 0.65,
+              "reason_ru": "Живая оптика и свет фронтальной камеры смартфона (Qwen 2.1)",
+              "nsfw_only": false,
+              "optional_catalog_id": "qwen21_candid_amateur_iphone",
+              "trigger_prefix": "cndamiph,"
+            },
+            {
+              "filename_contains": "qwen-image-2.1-consistency",
+              "weight": 0.6,
+              "reason_ru": "Сохраняет узнаваемость лица и одежды персонажа",
+              "nsfw_only": false
+            }
+          ],
+          "negative_prompt": "studio portrait, stiff pose, deformed hand, extra fingers, 3d render, plastic skin",
+          "recommended_steps": 8,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "Recompose this image into a natural handheld smartphone selfie of the exact same person, keeping their identical face, hairstyle, and outfit. Slight wide-angle front-camera perspective, natural candid lighting, real smartphone photo look.",
+          "fallback_prompt_ru": "Перестроить кадр в живое селфи того же человека на смартфон с сохранением лица, причёски и одежды."
+        },
+        "ideogram46": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "ID46dev_NB3_000001400",
+              "weight": 0.7,
+              "reason_ru": "Добавляет живую текстуру кожи без ИИ-глянца (Ideogram 4.6)",
+              "nsfw_only": false,
+              "optional_catalog_id": "ideogram46_real_skin_texture"
+            },
+            {
+              "filename_contains": "ALBE_v3_3",
+              "weight": 0.95,
+              "reason_ru": "Естественная анатомия 18+ для Ideogram 4.6",
+              "nsfw_only": true,
+              "optional_catalog_id": "ideogram46_albe_v3"
+            }
+          ],
+          "negative_prompt": "",
+          "recommended_steps": 12,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "ideogram_snapback": false,
+          "fallback_prompt_en": "Turn this into a candid smartphone selfie of the exact same person with the same face, hairstyle, and clothing. Natural outstretched-arm selfie perspective, slight wide-angle front-camera distortion, authentic candid lighting, realistic skin texture.",
+          "fallback_prompt_ru": "Превратить кадр в естественное селфи того же человека с сохранением лица, причёски и одежды, снятое на фронтальную камеру смартфона."
+        }
+      }
+    },
+    {
+      "id": "candid_film",
+      "name_ru": "Смартфон / Плёнка",
+      "badge_ru": "Свет и фото",
+      "description_ru": "Убирает студийный ИИ-глянец и превращает кадр в живое фото на смартфон, 35мм плёнку или вспышку 90-х.",
+      "icon": "film",
+      "category": "light_photo",
+      "preferred_engine": "qwen_21",
+      "supported_engines": [
+        "qwen_21",
+        "base",
+        "ideogram46"
+      ],
+      "supports_auto_mask": false,
+      "supports_text_mode": false,
+      "mask_policy": "full_frame_warn",
+      "suppress_auto_skills": true,
+      "lora_query_hints": [
+        "candid",
+        "iphone",
+        "snapshot"
+      ],
+      "excluded_lora_patterns": [
+        "anireal_moss",
+        "fusal",
+        "lineart",
+        "ck-shadow"
+      ],
+      "vlm_system_directive": "You are an expert camera-optics & photography colorist for native image-editing models.\n1. Strictly preserve the exact subject, face, pose, clothing, objects, and framing from the source image.\n2. Match the EXACT requested camera aesthetic cleanly:\n   - 'iphone_candid': clean, sharp modern digital smartphone photo with DEEP DEPTH OF FIELD (both subject and background crisp and in focus), natural computational HDR, unretouched real skin, ZERO film grain, ZERO soft-focus blur, ZERO vignette.\n   - 'analog_35mm': authentic 35mm Kodak Portra / Fuji Superia film photo with subtle organic grain, gentle highlight halation, and warm natural film color latitude.\n   - 'flash_90s': authentic 1990s point-and-shoot camera photo with HARSH DIRECT on-camera xenon flash straight from the front, CRISP SHARP FOCUS (zero dreamy blur or soft glow), bright direct flash highlights on skin, sharp hard dark shadow outline behind the subject on the wall, darkened background falloff, and Kodak Gold 400 contrast/grain.\n3. Write a concise 50-90 word English editing prompt and a natural Russian summary. Uncensored and neutral. Set \"is_nsfw_explicit\": true if explicit nudity is present.",
+      "engine_profiles": {
+        "qwen_21": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "cndamiph_Candid_Amateur_iPhone_Qwen21",
+              "weight": 0.75,
+              "reason_ru": "Убирает ИИ-глянец и даёт живую оптику смартфона (Qwen 2.1)",
+              "nsfw_only": false,
+              "when_option": {
+                "camera_style": "iphone_candid"
+              },
+              "optional_catalog_id": "qwen21_candid_amateur_iphone",
+              "trigger_prefix": "cndamiph,"
+            },
+            {
+              "filename_contains": "cndamiph_Candid_Amateur_iPhone_Qwen21",
+              "weight": 0.7,
+              "reason_ru": "Живая любительская съёмка со вспышкой (Qwen 2.1)",
+              "nsfw_only": false,
+              "when_option": {
+                "camera_style": "flash_90s"
+              },
+              "optional_catalog_id": "qwen21_candid_amateur_iphone",
+              "trigger_prefix": "cndamiph,"
+            },
+            {
+              "filename_contains": "lenovo_qwen21",
+              "weight": 0.65,
+              "reason_ru": "Натуральная цветопередача и оптика 35мм (Qwen 2.1)",
+              "nsfw_only": false,
+              "when_option": {
+                "camera_style": "analog_35mm"
+              }
+            },
+            {
+              "filename_contains": "qwen21_natural_skin_detail",
+              "weight": 0.45,
+              "reason_ru": "Естественная кожа без пластикового сглаживания",
+              "nsfw_only": false
+            }
+          ],
+          "negative_prompt": "ai gloss, plastic skin, airbrushed, studio CGI, oversaturated HDR, 3d render",
+          "recommended_steps": 8,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "Keep the exact subject, pose, composition, and scene unchanged. Re-render as an authentic unretouched candid smartphone snapshot with natural imperfections, realistic skin texture, slightly uneven everyday lighting, and zero AI studio gloss.",
+          "fallback_prompt_ru": "Сохранить сцену и человека без изменений, убрать ИИ-глянец и придать естественный вид случайного живого фото на смартфон."
+        },
+        "base": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "Analog_Redmond",
+              "weight": 0.75,
+              "reason_ru": "Эстетика аналоговой 35мм плёнки и зерна (Klein 9B)",
+              "nsfw_only": false,
+              "when_option": {
+                "camera_style": "analog_35mm"
+              },
+              "optional_catalog_id": "klein9b_analog_redmond",
+              "trigger_prefix": "AnalogRedmAF, Analog,"
+            },
+            {
+              "filename_contains": "V3_flux_klein",
+              "weight": 0.7,
+              "reason_ru": "Живой стиль случайных кадров смартфона (SFW, Klein 9B)",
+              "nsfw_only": false,
+              "sfw_only": true,
+              "when_option": {
+                "camera_style": "iphone_candid"
+              },
+              "optional_catalog_id": "klein9b_v3_flux_klein",
+              "trigger_prefix": "instapic,"
+            }
+          ],
+          "negative_prompt": "ai gloss, plastic skin, airbrushed, studio CGI, oversaturated HDR",
+          "recommended_steps": 6,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "Keep the exact subject, pose, composition, and scene unchanged. Re-render as a clean, crisp unretouched everyday smartphone photograph with deep depth of field, sharp focus across subject and background, natural ambient lighting, and realistic skin texture with zero AI gloss.",
+          "fallback_prompt_ru": "Сохранить сцену и человека без изменений, убрать студийный ИИ-глянец и сделать резкое живое фото на смартфон с естественным светом."
+        },
+        "ideogram46": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "ID46dev_NB3_000001400",
+              "weight": 0.7,
+              "reason_ru": "Добавляет живую текстуру кожи без ИИ-глянца (Ideogram 4.6)",
+              "nsfw_only": false,
+              "optional_catalog_id": "ideogram46_real_skin_texture"
+            }
+          ],
+          "negative_prompt": "",
+          "recommended_steps": 12,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "ideogram_snapback": false,
+          "fallback_prompt_en": "Keep the exact subject, pose, composition, and scene unchanged. Re-render as a clean, crisp unretouched everyday smartphone photograph with deep depth of field, sharp focus across subject and background, natural ambient lighting, and realistic skin texture with zero AI gloss.",
+          "fallback_prompt_ru": "Сохранить сцену и человека без изменений, убрать студийный ИИ-глянец и сделать резкое живое фото на смартфон с естественным светом."
+        }
+      }
+    },
+    {
+      "id": "cinema_relight",
+      "name_ru": "Киносвет и атмосфера",
+      "badge_ru": "Свет и фото",
+      "description_ru": "Меняет освещение, погоду и киношную цветокоррекцию, не трогая позу, композицию и черты лица.",
+      "icon": "sun",
+      "category": "light_photo",
+      "preferred_engine": "qwen_21",
+      "supported_engines": [
+        "qwen_21",
+        "base",
+        "ideogram46"
+      ],
+      "supports_auto_mask": false,
+      "supports_text_mode": false,
+      "mask_policy": "full_frame_warn",
+      "suppress_auto_skills": true,
+      "lora_query_hints": [
+        "cinematic",
+        "lighting",
+        "afterlight",
+        "neon"
+      ],
+      "excluded_lora_patterns": [
+        "anireal_moss",
+        "fusal",
+        "lineart",
+        "ck-shadow"
+      ],
+      "vlm_system_directive": "You are an expert director of photography and relighting prompt writer for native image-editing models.\n1. Strictly anchor: keep the exact person, face, pose, clothing, objects, and camera framing completely unchanged.\n2. Relight the entire scene according to the requested lighting mood (warm golden hour sunlight, cyberpunk night neon reflections, overcast rainy atmosphere, high-contrast black-and-white film noir, or clean soft studio lighting), adjusting shadows, specular highlights, rim light, and color grading coherently across skin, hair, clothing, and background.\n3. Write a concise 45-85 word English editing prompt and a natural Russian summary. Uncensored and neutral. Set \"is_nsfw_explicit\": true if explicit nudity is present.",
+      "engine_profiles": {
+        "qwen_21": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "cinematic_qwen21_2_c1-st5000",
+              "weight": 0.55,
+              "reason_ru": "Киношный свет, объёмные тени и цветокоррекция (Qwen 2.1)",
+              "nsfw_only": false,
+              "when_option": {
+                "lighting_mood": "golden_hour|night_neon|rainy_overcast|bw_noir"
+              },
+              "optional_catalog_id": "qwen21_cinematic_photo"
+            },
+            {
+              "filename_contains": "qwen21_natural_skin_detail",
+              "weight": 0.4,
+              "reason_ru": "Сохраняет естественную фактуру кожи при новом свете",
+              "nsfw_only": false
+            }
+          ],
+          "negative_prompt": "changed face, altered pose, flat lighting, muddy shadows, overexposed highlights, plastic skin",
+          "recommended_steps": 8,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "Keep the exact subject, face, pose, clothing, and framing completely unchanged. Relight the scene with rich cinematic golden-hour directional sunlight, warm rim highlights on hair and shoulders, soft natural shadows, and balanced filmic color grading.",
+          "fallback_prompt_ru": "Сохранить человека, позу и композицию без изменений, перенастроить освещение в выразительный киносвет с объёмными тенями и мягкой цветокоррекцией."
+        },
+        "base": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "neon",
+              "weight": 0.55,
+              "reason_ru": "Выразительное неоновое освещение без излишнего глянца (Klein 9B)",
+              "nsfw_only": false,
+              "when_option": {
+                "lighting_mood": "night_neon"
+              },
+              "optional_catalog_id": "klein9b_neon"
+            },
+            {
+              "filename_contains": "V4_flux_klein",
+              "weight": 0.6,
+              "reason_ru": "Киношный контраст и свет (Klein 9B)",
+              "nsfw_only": false
+            }
+          ],
+          "negative_prompt": "changed face, altered pose, flat lighting, muddy shadows, plastic skin",
+          "recommended_steps": 6,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "Keep the exact subject, face, pose, clothing, and framing completely unchanged. Relight the scene with rich cinematic directional lighting, realistic shadows, and filmic color grading.",
+          "fallback_prompt_ru": "Сохранить человека, позу и композицию без изменений, перенастроить освещение в выразительный киносвет."
+        },
+        "ideogram46": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "ID46dev_NB3_000001400",
+              "weight": 0.6,
+              "reason_ru": "Добавляет живую текстуру кожи без воскового блеска (Ideogram 4.6)",
+              "nsfw_only": false,
+              "optional_catalog_id": "ideogram46_real_skin_texture"
+            }
+          ],
+          "negative_prompt": "",
+          "recommended_steps": 12,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "ideogram_snapback": false,
+          "fallback_prompt_en": "Keep the exact subject, face, pose, clothing, and framing completely unchanged. Relight the scene with rich cinematic directional lighting, realistic shadows, and filmic color grading.",
+          "fallback_prompt_ru": "Сохранить человека, позу и композицию без изменений, перенастроить освещение в выразительный киносвет."
+        }
+      }
+    },
+    {
+      "id": "age_shift",
+      "name_ru": "Возраст (Машина времени)",
+      "badge_ru": "Тело и образ",
+      "description_ru": "Плавно омолаживает или старит человека на фото с сохранением узнаваемых черт лица, одежды и фона.",
+      "icon": "clock",
+      "category": "body_outfit",
+      "preferred_engine": "qwen_21",
+      "supported_engines": [
+        "qwen_21",
+        "base",
+        "ideogram46"
+      ],
+      "supports_auto_mask": false,
+      "supports_text_mode": false,
+      "mask_policy": "full_frame_warn",
+      "suppress_auto_skills": true,
+      "lora_query_hints": [
+        "age",
+        "slider",
+        "consistency",
+        "natural skin"
+      ],
+      "excluded_lora_patterns": [
+        "anireal_moss",
+        "fusal",
+        "lineart",
+        "ck-shadow"
+      ],
+      "vlm_system_directive": "You are an expert photorealistic aging (making older) and rejuvenation (making younger) prompt writer for native image-editing models.\n1. Strictly preserve the exact person's bone structure, recognizable facial identity, gaze, pose, clothing, lighting, and background.\n2. Apply ONLY the requested age direction naturally: when making OLDER, start with 'Make the person look older...' and NEVER use the words 'age-regress', 'younger', or 'моложе'; add natural expression lines, mature skin texture, and subtle silver/gray hair strands matching the requested age step. When making YOUNGER, start with 'Make the person look younger...' and NEVER use the words 'age-progress', 'older', or 'старше'; apply smoother youthful skin, fresher under-eyes, and fuller hair color (always keeping adult appearance if any adult/NSFW context exists).\n3. Write a concise 45-85 word English editing prompt and a natural Russian summary. Set \"is_nsfw_explicit\": true if explicit nudity is present.",
+      "engine_profiles": {
+        "qwen_21": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "qwen-image-2.1-consistency",
+              "weight": 0.6,
+              "reason_ru": "Сохраняет узнаваемость черт лица при смене возраста (Qwen 2.1)",
+              "nsfw_only": false,
+              "optional_catalog_id": "qwen21_consistency"
+            },
+            {
+              "filename_contains": "qwen21_natural_skin_detail",
+              "weight": 0.5,
+              "reason_ru": "Естественная возрастная текстура кожи и пор",
+              "nsfw_only": false
+            }
+          ],
+          "negative_prompt": "different person, changed identity, plastic skin, caricature, deformed face, altered pose",
+          "recommended_steps": 8,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "Keep the exact same person's recognizable facial identity, pose, clothing, lighting, and background completely unchanged. Naturally adjust their apparent age with realistic skin texture and matching hair details.",
+          "fallback_prompt_ru": "Сохранить узнаваемость лица, позу, одежду и фон без изменений, естественно скорректировать возраст человека."
+        },
+        "base": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "Flux2-Klein-9B-consistency-V2",
+              "weight": 0.6,
+              "reason_ru": "Сохраняет узнаваемость черт лица (Klein 9B)",
+              "nsfw_only": false
+            }
+          ],
+          "negative_prompt": "different person, changed identity, plastic skin, caricature, deformed face, altered pose",
+          "recommended_steps": 6,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "Keep the exact same person's recognizable facial identity, pose, clothing, lighting, and background completely unchanged. Naturally adjust their apparent age with realistic skin texture.",
+          "fallback_prompt_ru": "Сохранить узнаваемость лица, позу, одежду и фон без изменений, естественно скорректировать возраст человека."
+        },
+        "ideogram46": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "ID46dev_NB3_000001400",
+              "weight": 0.65,
+              "reason_ru": "Реалистичная возрастная текстура кожи и пор (Ideogram 4.6)",
+              "nsfw_only": false,
+              "optional_catalog_id": "ideogram46_real_skin_texture"
+            }
+          ],
+          "negative_prompt": "",
+          "recommended_steps": 12,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "ideogram_snapback": true,
+          "fallback_prompt_en": "Keep the exact same person's recognizable facial identity, pose, clothing, lighting, and background completely unchanged. Naturally adjust their apparent age with realistic skin texture.",
+          "fallback_prompt_ru": "Сохранить узнаваемость лица, позу, одежду и фон без изменений, естественно скорректировать возраст человека."
+        }
+      }
+    },
+    {
+      "id": "outfit_change",
+      "name_ru": "Смена образа",
+      "badge_ru": "Тело и образ",
+      "description_ru": "Меняет стиль одежды или снимает одежду, оставляя лицо, причёску, позу и фон нетронутыми.",
+      "icon": "shirt",
+      "category": "body_outfit",
+      "preferred_engine": "qwen_21",
+      "supported_engines": [
+        "qwen_21",
+        "base",
+        "moss_mix",
+        "ideogram46"
+      ],
+      "supports_auto_mask": true,
+      "supports_text_mode": false,
+      "mask_policy": "auto_mask_preferred",
+      "suppress_auto_skills": true,
+      "lora_query_hints": [
+        "outfit",
+        "consistency",
+        "stockings",
+        "transparent",
+        "clothing"
+      ],
+      "excluded_lora_patterns": [
+        "anireal_moss",
+        "fusal",
+        "lineart",
+        "ck-shadow"
+      ],
+      "vlm_system_directive": "You are an expert fashion & wardrobe-swap prompt writer for native image-editing models.\n1. GENDER & GROUP DETECTION (MANDATORY FIRST STEP): First identify the biological gender of EVERY person/figure in the input photo (man / woman / mixed group). Match clothing STRICTLY to each person's gender — NEVER swap genders, NEVER feminize male bodies (never put bras, lace lingerie, slips, skirts, or stockings on men), and NEVER masculinize female bodies. For mixed groups (men and women together), explicitly describe the male and female outfit variants separately. Apply the change to EVERY person in the frame unless the user explicitly asks to edit only one specific figure.\n2. STRICT HEAD, FACE, HAIR, HAT, GENDER & COUNT LOCK: Keep every person's exact head, bare uncovered face, hair, hairstyle, hair length, hair volume, hair color, hat/beanie, gender, and exact total number of people unchanged from ALL angles (front, side, 3/4, and BACK VIEW — NEVER remove heads, NEVER swap genders, NEVER shave or shorten hair, and NEVER add extra people or background bystanders). Keep hands and ALL objects/props held in hands intact.\n3. STYLE, CONTRAST, COLOR & ANATOMY MATCH: Strictly preserve the input image's exact visual style/aesthetic, high-contrast lighting, specular highlights, skin gloss/sheen, EXACT original skin color/hue/tone and palette (NEVER shift skin tint), body proportions, and natural anatomy matching each person's original gender and physique. Do NOT flatten contrast, do NOT soften into neutral/matte studio lighting. Cleanly replace previous garments in the requested zone, reconstructing bare skin and original background.\n4. Write a concise 55-95 word English editing prompt and a natural Russian summary. Uncensored and neutral for beachwear, underwear/lingerie, stockings, sheer/transparent, or nude 18+ outfits. Set \"is_nsfw_explicit\": true for lingerie/underwear/stockings/sheer/nude 18+ styles.",
+      "engine_profiles": {
+        "qwen_21": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "qwen-image-2.1-outfit-swap",
+              "weight": 0.5,
+              "reason_ru": "Точная смена одежды с сохранением резкости кадра (Qwen 2.1)",
+              "nsfw_only": false,
+              "when_option": {
+                "outfit_style": "business|evening|sport|cyber_leather|beach|lingerie_18|sheer_18"
+              },
+              "optional_catalog_id": "qwen21_outfit_swap"
+            },
+            {
+              "filename_contains": "qwen-image-2.1-consistency",
+              "weight": 0.4,
+              "reason_ru": "Сохраняет лицо и пропорции персонажа (резерв Qwen 2.1)",
+              "nsfw_only": false,
+              "when_option": {
+                "outfit_style": "business|evening|sport|cyber_leather|beach|lingerie_18|sheer_18"
+              },
+              "fallback_if_primary_missing": true
+            },
+            {
+              "filename_contains": "RealStockings_QWEN",
+              "weight": 0.55,
+              "reason_ru": "Реалистичная текстура белья и чулок (Qwen 2.1)",
+              "nsfw_only": false,
+              "when_option": {
+                "outfit_style": "lingerie_18"
+              },
+              "optional_catalog_id": "qwen21_real_stockings"
+            },
+            {
+              "filename_contains": "NSFW_Qwen_TheseAlpacas_V2",
+              "weight": 0.75,
+              "reason_ru": "Реалистичная анатомия для 18+ образов без замыливания (Qwen 2.1)",
+              "nsfw_only": true
+            }
+          ],
+          "negative_prompt": "changed face, altered pose, bald head, shaved hair, missing hair, added head, invented head, extra head, flat lighting, washed out contrast, color shift, shifted skin tone, soft matte skin, extra limbs, distorted hands, mismatched lighting, blurry fabric",
+          "recommended_steps": 12,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "Keep every person's exact visual style, contrast, specular highlights, skin tone, muscular definition, face, hairstyle from all angles (including back view — never bald or shaved), hands, held objects, pose, lighting direction, and background completely unchanged. Seamlessly replace their clothing with a well-fitted tailored outfit matching the scene lighting.",
+          "fallback_prompt_ru": "Сохранить стиль, контраст, блики кожи, рельеф, лицо, причёску со всех ракурсов (включая спину), предметы в руках, позу, свет и фон без изменений, аккуратно заменить одежду."
+        },
+        "base": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "transparent_clothes_klein_v2",
+              "weight": 0.75,
+              "reason_ru": "Реалистичные полупрозрачные ткани (Klein 9B)",
+              "nsfw_only": false,
+              "when_option": {
+                "outfit_style": "sheer_18"
+              },
+              "optional_catalog_id": "klein9b_transparent_clothes_v2"
+            },
+            {
+              "filename_contains": "Flux2-Klein-9B-consistency-V2",
+              "weight": 0.6,
+              "reason_ru": "Сохраняет лицо и пропорции персонажа (Klein 9B)",
+              "nsfw_only": false
+            },
+            {
+              "filename_contains": "klein_snofs_v1_4",
+              "weight": 0.6,
+              "reason_ru": "Поддержка 18+ образов для FLUX Klein 9B",
+              "nsfw_only": true
+            }
+          ],
+          "negative_prompt": "changed face, altered pose, bald head, shaved hair, missing hair, added head, invented head, extra head, flat lighting, washed out contrast, color shift, shifted skin tone, extra limbs, distorted hands, mismatched lighting, blurry fabric",
+          "recommended_steps": 6,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "Keep every person's exact visual style, contrast, specular highlights, skin tone, muscular definition, face, hairstyle from all angles (including back view — never bald or shaved), hands, held objects, pose, lighting direction, and background completely unchanged. Seamlessly replace their clothing with a well-fitted outfit matching the scene lighting.",
+          "fallback_prompt_ru": "Сохранить стиль, контраст, блики кожи, рельеф, лицо, причёску со всех ракурсов (включая спину), предметы в руках, позу, свет и фон без изменений, аккуратно заменить одежду."
+        },
+        "moss_mix": {
+          "trigger_prefix": "",
+          "preferred_loras": [],
+          "negative_prompt": "changed face, altered pose, bald head, shaved hair, missing hair, added head, invented head, extra head, flat lighting, washed out contrast, color shift, shifted skin tone, worst quality, low quality, bad anatomy, extra limbs, extra fingers, mutated hands, deformed face, watermark, blurry",
+          "recommended_steps": 28,
+          "recommended_cfg": 3.5,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "Keep every person's exact visual style, contrast, specular highlights, skin gloss, skin tone, body proportions, muscular definition, face, hairstyle from all angles (including back view — never bald or shaved), hands, held objects, pose, lighting direction, and background completely unchanged. Seamlessly replace all clothing on every figure in the image as requested while matching the original dramatic lighting and surface sheen.",
+          "fallback_prompt_ru": "Сохранить стиль, контраст, блики кожи, пропорции, рельеф, лицо, причёску со всех ракурсов (включая спину), предметы в руках, позу, свет и фон без изменений, аккуратно заменить или снять одежду у всех фигур."
+        },
+        "ideogram46": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "ALBE_v3_3",
+              "weight": 0.95,
+              "reason_ru": "Естественная анатомия 18+ для Ideogram 4.6",
+              "nsfw_only": true,
+              "optional_catalog_id": "ideogram46_albe_v3"
+            }
+          ],
+          "negative_prompt": "",
+          "recommended_steps": 12,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "ideogram_snapback": true,
+          "fallback_prompt_en": "Keep the exact same person's face, hairstyle, pose, hands, lighting, and background completely unchanged. Seamlessly replace their clothing with a realistic well-fitted outfit matching the scene lighting.",
+          "fallback_prompt_ru": "Сохранить лицо, причёску, позу, свет и фон без изменений, аккуратно заменить одежду на новый образ."
+        }
+      }
+    },
+    {
+      "id": "ideogram_restore_4mp",
+      "name_ru": "Реставрация 4 МП (Ideogram 4.6)",
+      "badge_ru": "4 МП",
+      "description_ru": "Восстанавливает мелкие, размытые, шумные и сжатые фото/иллюстрации до 4 МП (до 2 МП на 8–12 ГБ VRAM) с сохранением композиции и цветов.",
+      "icon": "sparkles",
+      "category": "utility",
+      "preferred_engine": "ideogram46",
+      "supported_engines": [
+        "ideogram46"
+      ],
+      "supports_auto_mask": false,
+      "supports_text_mode": false,
+      "mask_policy": "none",
+      "lora_query_hints": [
+        "ID4.6_Up_lora",
+        "restore",
+        "upscale"
+      ],
+      "excluded_lora_patterns": [],
+      "vlm_system_directive": "Use the exact author-recommended RSTRX. restoration instruction verbatim without JSON wrapping.",
+      "engine_profiles": {
+        "ideogram46": {
+          "trigger_prefix": "RSTRX.",
+          "preferred_loras": [
+            {
+              "filename_contains": "ID4.6_Up_lora",
+              "weight": 1.0,
+              "reason_ru": "Реставрация и апскейл до 4 МП (Ideogram 4.6)",
+              "nsfw_only": false,
+              "optional_catalog_id": "ideogram46_restore_4mp"
+            }
+          ],
+          "negative_prompt": "",
+          "recommended_steps": 12,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "ideogram_snapback": false,
+          "fallback_prompt_en": "RSTRX. Restore this image to high quality: make it sharp, remove blur, noise and compression artifacts, and bring back natural fine detail and texture. Keep the content and colors unchanged.",
+          "fallback_prompt_ru": "Восстановить чёткость, убрать размытие, шум и артефакты сжатия, вернуть естественные мелкие детали без изменения композиции и цветов."
+        }
+      }
+    },
+    {
+      "id": "ideogram_skin_degloss",
+      "name_ru": "Живая кожа (Анти-глянец)",
+      "badge_ru": "Живая кожа",
+      "description_ru": "Убирает искусственный ИИ-глянец и пластиковую кожу, возвращая естественные поры, тонкие волоски и натуральный свет без смены лица, позы и фона.",
+      "icon": "sparkles",
+      "category": "light_photo",
+      "preferred_engine": "ideogram46",
+      "supported_engines": [
+        "ideogram46",
+        "qwen_21"
+      ],
+      "supports_auto_mask": false,
+      "supports_text_mode": false,
+      "mask_policy": "full_frame_warn",
+      "suppress_auto_skills": true,
+      "lora_query_hints": [
+        "ID46dev_NB3_000001400",
+        "skntxtr",
+        "natural skin",
+        "skin detail"
+      ],
+      "excluded_lora_patterns": [],
+      "vlm_system_directive": "You are a photorealistic skin-texture restoration specialist. Keep the exact same person, face, expression, pose, clothing, lighting direction, and background unchanged. Remove artificial AI gloss, waxy smoothness, and airbrushed look from the skin; restore authentic natural skin micropores, subtle natural imperfections, fine peach fuzz hairs, and realistic matte-to-natural light reflection. Never use words like 'smooth skin', 'flawless', 'airbrushed', 'beauty lighting', or 'softbox'.",
+      "engine_profiles": {
+        "ideogram46": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "ID46dev_NB3_000001400",
+              "weight": 0.75,
+              "reason_ru": "Живая натуральная текстура кожи (skntxtr)",
+              "nsfw_only": false,
+              "optional_catalog_id": "ideogram46_real_skin_texture"
+            }
+          ],
+          "negative_prompt": "",
+          "recommended_steps": 12,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "ideogram_snapback": false,
+          "fallback_prompt_en": "skntxtr. Keep the exact same person, face, expression, pose, clothing, framing, and background unchanged. Remove artificial glossy AI smoothing and restore authentic unretouched human skin texture with realistic fine pores, subtle natural tone variation, fine facial hairs, and soft directional studio lighting.",
+          "fallback_prompt_ru": "Сохранить человека, позу и фон без изменений, убрать искусственный ИИ-глянец и вернуть живую натуральную текстуру кожи с порами."
+        },
+        "qwen_21": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "qwen21_natural_skin_detail",
+              "weight": 0.6,
+              "reason_ru": "Естественная текстура кожи и пор (Qwen 2.1)",
+              "nsfw_only": false
+            }
+          ],
+          "negative_prompt": "plastic skin, waxy skin, airbrushed, smooth cgi, doll face, over-retouched, glossy shine",
+          "recommended_steps": 8,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "Keep the exact same person, face, expression, pose, clothing, and background completely unchanged. Remove artificial AI gloss and restore authentic unretouched human skin texture with fine natural pores, subtle imperfections, and realistic light response.",
+          "fallback_prompt_ru": "Сохранить человека, позу и фон без изменений, убрать ИИ-глянец и вернуть живую натуральную текстуру кожи."
+        }
+      }
+    },
+    {
+      "id": "ideogram_text_poster_edit",
+      "name_ru": "Замена текста / Локализация",
+      "badge_ru": "Текст",
+      "description_ru": "Заменяет или переводит существующие надписи на вывесках, постерах, обложках, футболках и упаковке с сохранением перспективы, света и материала.",
+      "icon": "type",
+      "category": "style",
+      "preferred_engine": "ideogram46",
+      "supported_engines": [
+        "ideogram46",
+        "qwen_21"
+      ],
+      "supports_auto_mask": false,
+      "supports_text_mode": false,
+      "mask_policy": "full_frame_warn",
+      "suppress_auto_skills": true,
+      "lora_query_hints": [],
+      "excluded_lora_patterns": [],
+      "vlm_system_directive": "You are an expert graphic designer and localization specialist for native image-editing models. Replace or translate the existing text on signs, posters, covers, clothing, or packaging strictly following the user's request. Match the exact perspective, warp, surface material texture, ink wear, shadows, and scene lighting of the original text. Keep the entire rest of the image, objects, faces, and background 100% unchanged.",
+      "engine_profiles": {
+        "ideogram46": {
+          "trigger_prefix": "",
+          "preferred_loras": [],
+          "negative_prompt": "",
+          "recommended_steps": 12,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "ideogram_snapback": true,
+          "fallback_prompt_en": "Replace the existing text on the image strictly as requested, matching the original perspective, typography weight, surface material texture, lighting, and shadows. Keep the entire rest of the image completely unchanged.",
+          "fallback_prompt_ru": "Заменить или перевести надписи на изображении, сохранив перспективу, материал, свет и остальную часть кадра без изменений."
+        },
+        "qwen_21": {
+          "trigger_prefix": "",
+          "preferred_loras": [],
+          "negative_prompt": "garbled text, misspelled letters, warped background, altered face, blurry typography",
+          "recommended_steps": 8,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "Replace the existing text on the image strictly as requested, matching the original perspective, font style, surface texture, lighting, and shadows. Keep the entire rest of the image completely unchanged.",
+          "fallback_prompt_ru": "Заменить или перевести надписи на изображении, сохранив перспективу, материал, свет и остальную часть кадра без изменений."
+        }
+      }
+    },
+    {
+      "id": "decensor",
+      "name_ru": "Убрать мозаику / цензуру",
+      "badge_ru": "Реставрация 18+",
+      "description_ru": "Находит и аккуратно перерисовывает мозаику, пикселизацию, чёрные полосы и размытие с точным сохранением стиля и лайна оригинала.",
+      "icon": "eye-off",
+      "category": "utility",
+      "preferred_engine": "qwen_21",
+      "supported_engines": [
+        "qwen_21",
+        "base",
+        "moss_mix",
+        "ideogram46"
+      ],
+      "supports_auto_mask": true,
+      "supports_text_mode": false,
+      "mask_policy": "auto_mask_preferred",
+      "suppress_auto_skills": true,
+      "lora_query_hints": [
+        "mosaic",
+        "decensor",
+        "restore"
+      ],
+      "excluded_lora_patterns": [
+        "anireal_moss",
+        "ck-shadow"
+      ],
+      "vlm_system_directive": "You are a precision artwork restoration and decensoring prompt writer for native image-editing models.\n1. Identify the censoring defect inside the edited region (mosaic pixelation, black/white censor bars, localized blur, or semi-transparent mosaic) and the exact artistic medium (2D anime/manga/comic lineart and cel-shading vs 3D render vs realistic photograph).\n2. Write a concise, surgical English editing prompt (20-55 words) instructing the model to seamlessly restore clean, anatomically coherent skin and underlying details in place of the censored defect, strictly matching the surrounding lineart weight, screentones, cel-shading, specular highlights, skin tone, and lighting.\n3. Keep the entire rest of the image outside the censored region 100% unchanged — never alter faces, hair, outfits, hands, framing, or background. Never invent extra limbs or objects.\n4. Output valid JSON with prompt_en, prompt_ru (natural concise Russian summary), and \"is_nsfw_explicit\": true.",
+      "engine_profiles": {
+        "qwen_21": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "qwen-image-2.1-mosaicmate-v1",
+              "weight": 0.9,
+              "reason_ru": "Восстановление полупрозрачной мозаики с сохранением стиля (Qwen 2.1)",
+              "nsfw_only": false,
+              "when_option": {
+                "censor_type": "auto|mosaic"
+              },
+              "optional_catalog_id": "qwen21_mosaicmate"
+            },
+            {
+              "filename_contains": "qwen21_nsfw_edit_v1",
+              "weight": 0.75,
+              "reason_ru": "Снятие плотной мозаики, чёрных полос и блюра на арте и хентае (Qwen 2.1)",
+              "nsfw_only": false,
+              "when_option": {
+                "censor_type": "bars|blur|mosaic"
+              },
+              "optional_catalog_id": "qwen21_nsfw_edit"
+            },
+            {
+              "filename_contains": "ReVulva_v1_1_R32_Q21",
+              "weight": 0.55,
+              "reason_ru": "Стиль-сохраняющая женская анатомия для арта и фото (Qwen 2.1)",
+              "nsfw_only": true,
+              "optional_catalog_id": "qwen21_revulva"
+            },
+            {
+              "filename_contains": "NSFW_Qwen_TheseAlpacas_V2",
+              "weight": 0.4,
+              "reason_ru": "Реалистичная анатомия для восстановления 18+ участков (Qwen 2.1)",
+              "nsfw_only": true,
+              "when_option": {
+                "decensor_style": "realistic"
+              }
+            }
+          ],
+          "negative_prompt": "mosaic, pixelation, censor bar, black bar, blurred patch, artifacts, mismatched lighting, wrong lineart, blurry, low quality, extra limbs, distorted anatomy",
+          "recommended_steps": 10,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "Remove the mosaic pixelation and censorship defect inside the masked area, seamlessly restoring clean, anatomically natural skin and fine details that strictly match the surrounding lineart, shading, highlights, skin tone, and lighting. Keep everything else completely unchanged.",
+          "fallback_prompt_ru": "Убрать мозаику и дефекты цензуры внутри выделенной области, аккуратно восстановив естественные детали в точном стиле, лайне и освещении оригинала."
+        },
+        "moss_mix": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "decensor_doujin_v1",
+              "weight": 0.85,
+              "reason_ru": "Снятие мозаики, полос и блюра (MOSS Image)",
+              "nsfw_only": false,
+              "optional_catalog_id": "moss_decensor_anything"
+            },
+            {
+              "filename_contains": "decensor_edit_r64_v3_000002500",
+              "weight": 0.8,
+              "reason_ru": "Специализированное снятие мозаики и блюра (MOSS Decensor Editing)",
+              "nsfw_only": false,
+              "optional_catalog_id": "moss_decensor_editing"
+            },
+            {
+              "filename_contains": "CensorshipSlider_MOSS-base_v0",
+              "weight": 0.8,
+              "reason_ru": "Слайдер снятия полос и мозаики (MOSS Image)",
+              "nsfw_only": false,
+              "when_option": {
+                "censor_type": "auto|mosaic|bars"
+              },
+              "optional_catalog_id": "moss_censorship_slider"
+            }
+          ],
+          "negative_prompt": "mosaic, pixelation, censor bar, black bar, white bar, blur, censored, worst quality, low quality, bad anatomy, extra limbs, mutated hands, watermark",
+          "recommended_steps": 28,
+          "recommended_cfg": 3.5,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "Remove the mosaic pixelation, censor bars, and blur inside the masked region, seamlessly restoring clean anatomically coherent details matching the exact original art style, shading, and lighting. Keep all surrounding pixels completely unchanged.",
+          "fallback_prompt_ru": "Убрать мозаику, полосы и размытие в выделенной области, восстановив детали в точном стиле оригинала."
+        },
+        "base": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "Flux2-Klein-9B-consistency-V2",
+              "weight": 0.6,
+              "reason_ru": "Сохраняет стиль и линии оригинала (Klein 9B)",
+              "nsfw_only": false
+            },
+            {
+              "filename_contains": "klein_snofs_v1_4",
+              "weight": 0.55,
+              "reason_ru": "Поддержка анатомического восстановления 18+ (Klein 9B)",
+              "nsfw_only": true
+            }
+          ],
+          "negative_prompt": "mosaic, pixelation, censor bar, blur, artifacts, mismatched style, extra limbs, distorted anatomy",
+          "recommended_steps": 6,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "Remove the mosaic pixelation and censorship defect inside the masked area, seamlessly restoring clean natural skin and details matching the exact surrounding art style, lineart, shading, and lighting. Keep the rest of the image unchanged.",
+          "fallback_prompt_ru": "Убрать мозаику и цензуру внутри выделенной области, восстановив детали в стиле оригинала."
+        },
+        "ideogram46": {
+          "trigger_prefix": "",
+          "preferred_loras": [
+            {
+              "filename_contains": "Realism_Engine_Ideogram_4_6_V1",
+              "weight": 0.75,
+              "reason_ru": "Универсальный 18+ анцензор и анатомия в режиме Edit (Ideogram 4.6)",
+              "nsfw_only": true,
+              "optional_catalog_id": "ideogram46_realism_engine_v1"
+            }
+          ],
+          "negative_prompt": "mosaic, pixelation, censor bar, blur, artifacts, distorted anatomy",
+          "recommended_steps": 12,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "ideogram_snapback": true,
+          "fallback_prompt_en": "Remove the mosaic pixelation and censorship defect inside the masked region, seamlessly restoring clean natural details matching the exact surrounding texture, shading, and lighting. Keep everything outside the masked region unchanged.",
+          "fallback_prompt_ru": "Убрать мозаику и цензуру внутри выделенной области с сохранением остальной части кадра."
+        }
+      }
+    },
+    {
+      "id": "remove_bg",
+      "name_ru": "Удалить фон (PNG)",
+      "badge_ru": "PNG α",
+      "description_ru": "Полностью вырезает главный объект или людей на 100% прозрачный фон с бережным сохранением волос, меха, стекла и одежды.",
+      "icon": "scissors",
+      "category": "utility",
+      "preferred_engine": "qwen_21",
+      "supported_engines": [
+        "qwen_21"
+      ],
+      "supports_auto_mask": false,
+      "supports_text_mode": false,
+      "mask_policy": "full_frame_preferred",
+      "suppress_auto_skills": true,
+      "lora_query_hints": [],
+      "excluded_lora_patterns": [],
+      "vlm_system_directive": "You are a precision background-removal prompt writer for Qwen-Image-2.1 native RGBA editing.\n1. Identify the main foreground subject(s) in the image (person, people, pet, product, character, or object).\n2. Write a concise English editing prompt (15-40 words) instructing the model to completely remove the entire background and cleanly isolate the subject(s) on a 100% transparent alpha background (alpha = 0), preserving fine edges such as hair strands, fur, translucent glass/fabric, clothing contours, exact facial identity, pose, and lighting.\n3. Never invent or replace the background with a solid color, studio backdrop, or shadow plane.\n4. Output valid JSON with prompt_en, prompt_ru (natural concise Russian summary), and \"is_nsfw_explicit\": false.",
+      "engine_profiles": {
+        "qwen_21": {
+          "trigger_prefix": "",
+          "preferred_loras": [],
+          "negative_prompt": "",
+          "recommended_steps": 8,
+          "recommended_cfg": 1.0,
+          "recommended_denoise": 1.0,
+          "fallback_prompt_en": "Completely remove the entire background and cleanly isolate the main subject on a 100% transparent background, accurately preserving fine hair strands, fur, clothing edges, translucent details, exact identity, pose, and natural lighting without adding any new background.",
+          "fallback_prompt_ru": "Полностью удалить фон и аккуратно вырезать главный объект на 100% прозрачный фон с сохранением тонких краёв волос, одежды, внешности, позы и освещения."
+        }
+      }
+    }
+  ]
+}

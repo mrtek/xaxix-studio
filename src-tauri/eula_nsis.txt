@@ -1,0 +1,53 @@
+﻿================================================================================
+XAXiX Studio - End User License Agreement (EULA) & Acceptable Use Policy
+================================================================================
+
+By installing or using XAXiX Studio ("Software"), you agree to the following:
+
+1. AGE REQUIREMENT (18+)
+   You must be at least 18 years old (or the age of majority in your jurisdiction).
+
+2. RESPONSIBLE USE & PROHIBITED CONTENT
+   You agree NOT to use this Software to generate, edit, or distribute:
+   - Child Sexual Abuse Material (CSAM) or Child Sexual Exploitation (CSAE);
+   - Non-consensual intimate imagery or deceptive deepfakes of real people;
+   - Content violating applicable laws, promoting violence, fraud, or harm.
+
+3. THIRD-PARTY MODELS & OUTPUTS
+   AI models, LoRAs, and runtimes (ComfyUI, llama.cpp, etc.) are third-party
+   components governed by their own licenses. Some models restrict commercial
+   use of generated Outputs. You are solely responsible for verifying licenses
+   and ensuring lawful use of downloaded models and generated content.
+
+4. WARRANTY DISCLAIMER ("AS IS")
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. THE AUTHORS
+   SHALL NOT BE LIABLE FOR ANY CLAIMS, DAMAGES, OR LIABILITY ARISING FROM USE.
+
+Full terms: see LICENSE, LICENSE_RU.md, and THIRD_PARTY_NOTICES.md in the repository.
+
+================================================================================
+XAXiX Studio - Лицензионное соглашение (EULA) и политика допустимого использования
+================================================================================
+
+Устанавливая или используя XAXiX Studio («Программа»), вы соглашаетесь с условиями:
+
+1. ВОЗРАСТНОЕ ОГРАНИЧЕНИЕ (18+)
+   Вам исполнилось 18 лет (или достигнут возраст совершеннолетия в вашей юрисдикции).
+
+2. ОТВЕТСТВЕННОЕ ИСПОЛЬЗОВАНИЕ И ЗАПРЕЩЁННЫЙ КОНТЕНТ
+   Запрещается использовать Программу для создания, редактирования или распространения:
+   - материалов сексуального насилия/эксплуатации несовершеннолетних (CSAM/CSAE);
+   - интимных изображений и вводящих в заблуждение дипфейков без согласия реальных лиц;
+   - контента, нарушающего закон, содержащего насилие, мошенничество или вред.
+
+3. СТОРОННИЕ МОДЕЛИ И РЕЗУЛЬТАТЫ ГЕНЕРАЦИИ
+   ИИ-модели, LoRA и движки (ComfyUI, llama.cpp и др.) являются сторонними
+   компонентами со своими лицензиями. Некоторые модели ограничивают коммерческое
+   использование результатов. Вы самостоятельно несёте ответственность за соблюдение
+   лицензий сторонних моделей и законность созданного контента.
+
+4. ОТКАЗ ОТ ГАРАНТИЙ («КАК ЕСТЬ»)
+   ПРОГРАММА ПРЕДОСТАВЛЯЕТСЯ «КАК ЕСТЬ», БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ. АВТОРЫ НЕ НЕСУТ
+   ОТВЕТСТВЕННОСТИ ЗА ЛЮБЫЕ УБЫТКИ ИЛИ ПРЕТЕНЗИИ, СВЯЗАННЫЕ С ИСПОЛЬЗОВАНИЕМ.
+
+Полные условия: LICENSE, LICENSE_RU.md и THIRD_PARTY_NOTICES.md в репозитории.

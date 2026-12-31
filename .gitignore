@@ -1,0 +1,71 @@
+# Rust / Cargo
+/target
+src-tauri/target
+**/*.rs.bk
+*.pdb
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+.vite/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & local configs
+.env
+.env.*
+*.local
+settings.json
+
+# AI Models, Weights & Binaries
+*.safetensors
+*.gguf
+*.bin
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.engine
+*.exe
+*.msi
+*.zip
+*.7z
+
+# Runtime & Generated Workspace
+releases/
+test_builds/
+comfyui/
+llama_cpp/
+models/
+loras/
+outputs/
+workspace/
+XAXiX_Workspace/
+XAXiA_Workspace/
+loras_registry.json
+
+# Keep templates & workflow specs tracked
+!resources/loras_registry.example.json
+!docs/workflows_json/.gitkeep
+!docs/workflows_json/*.json
+
+# Python
+__pycache__/
+*.pyc
+
+# OS, Logs & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.log
+diagnostic_report_*.md
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json

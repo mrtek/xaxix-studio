@@ -1,0 +1,51 @@
+[package]
+name = "xaxix-studio"
+version = "0.1.51-beta"
+description = "XAXiX Studio — Local Uncensored AI Generation Studio"
+authors = ["XAXiX"]
+edition = "2021"
+
+[lib]
+name = "xaxix_studio_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+default = []
+qa-api = []
+
+[build-dependencies]
+tauri-build = { version = "2.7.6", features = [] }
+
+[dependencies]
+tauri = { version = "2.12.7", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-shell = "2"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["full"] }
+sysinfo = "0.33"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream", "json", "multipart", "gzip", "brotli"] }
+futures-util = "0.3"
+tokio-tungstenite = { version = "0.24" }
+uuid = { version = "1.10", features = ["v4", "serde"] }
+base64 = "0.22"
+zip = { version = "2.2", default-features = false, features = ["deflate"] }
+sevenz-rust = "0.6"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+
+[target.'cfg(windows)'.dependencies.windows]
+version = "0.62"
+features = [
+    "Win32_Graphics_Dxgi",
+    "Win32_Storage_FileSystem",
+    "Win32_Security",
+    "Win32_System_IO",
+    "Win32_System_Ioctl",
+    "Win32_Foundation",
+    "Win32_System_JobObjects",
+    "Win32_System_Threading",
+    "Win32_System_Performance",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_Shell",
+]

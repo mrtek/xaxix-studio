@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E0E0E"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </linearGradient>
+    <linearGradient id="goldenSky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF9E2C"/>
+      <stop offset="55%" stop-color="#C85524"/>
+      <stop offset="100%" stop-color="#2D1420"/>
+    </linearGradient>
+    <linearGradient id="orangeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFA31A"/>
+      <stop offset="100%" stop-color="#FF7B00"/>
+    </linearGradient>
+    <filter id="orangeGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="stageClip">
+      <rect x="378" y="96" width="550" height="314" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#bgGrad)"/>
+
+  <!-- Top Mini-Header -->
+  <rect x="0" y="0" width="960" height="46" fill="#111111"/>
+  <line x1="0" y1="46" x2="960" y2="46" stroke="#2A2A2A"/>
+  <rect x="14" y="10" width="58" height="26" rx="6" fill="#FFA31A"/>
+  <text x="43" y="28" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="800" fill="#0A0A0A" text-anchor="middle">XAXiX</text>
+  <text x="80" y="28" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Studio</text>
+
+  <rect x="148" y="8" width="560" height="30" rx="8" fill="#1B1B1B" stroke="#2A2A2A"/>
+  <text x="206" y="27" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="600" fill="#9CA3AF" text-anchor="middle">Текст → Видео</text>
+  <rect x="261" y="11" width="110" height="24" rx="6" fill="#FFA31A"/>
+  <text x="316" y="27" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="700" fill="#0A0A0A" text-anchor="middle">Фото → Видео</text>
+  <text x="424" y="27" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="600" fill="#9CA3AF" text-anchor="middle">1-й / Посл.</text>
+  <text x="534" y="27" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="600" fill="#9CA3AF" text-anchor="middle">Референсы VA</text>
+  <text x="650" y="27" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="600" fill="#9CA3AF" text-anchor="middle">Ремастер 2K</text>
+
+  <rect x="810" y="11" width="136" height="24" rx="12" fill="#1B1B1B" stroke="#2A2A2A"/>
+  <circle cx="826" cy="23" r="4" fill="#10B981"/>
+  <text x="838" y="27" font-family="Segoe UI, Inter, sans-serif" font-size="10.5" font-weight="600" fill="#D1D5DB">ComfyUI · Готов</text>
+
+  <!-- Left Settings Panel -->
+  <rect x="14" y="58" width="332" height="468" rx="12" fill="#141414" stroke="#2A2A2A"/>
+  <text x="28" y="82" font-family="Segoe UI, Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Движение камеры и персонажа</text>
+  <text x="332" y="82" font-family="Segoe UI, Inter, sans-serif" font-size="10" font-weight="600" fill="#FFA31A" text-anchor="end">Шаг 2 из 3</text>
+
+  <!-- Highlighted Prompt & Motion Controls -->
+  <rect x="22" y="94" width="316" height="232" rx="10" fill="#FFA31A" fill-opacity="0.06" stroke="#FFA31A" stroke-width="2.2" filter="url(#orangeGlow)"/>
+
+  <text x="34" y="114" font-family="Segoe UI, Inter, sans-serif" font-size="10.5" font-weight="700" fill="#FFA31A">Опишите только движение (кадр уже задан):</text>
+  <rect x="32" y="122" width="296" height="114" rx="8" fill="#1B1B1B" stroke="#2F2F2F"/>
+  <text x="44" y="144" font-family="Segoe UI, Inter, sans-serif" font-size="11" fill="#FFFFFF">Медленный облет камеры слева направо.</text>
+  <text x="44" y="163" font-family="Segoe UI, Inter, sans-serif" font-size="11" fill="#FFFFFF">Тёплый ветер развевает волосы,</text>
+  <text x="44" y="182" font-family="Segoe UI, Inter, sans-serif" font-size="11" fill="#FFFFFF">девушка плавно поворачивает голову</text>
+  <text x="44" y="201" font-family="Segoe UI, Inter, sans-serif" font-size="11" fill="#FFA31A" font-weight="600">к камере и слегка улыбается.</text>
+  <text x="44" y="222" font-family="Segoe UI, Inter, sans-serif" font-size="10" fill="#9CA3AF">Шум ветра, мягкая акустическая гитара.</text>
+
+  <!-- Motion Chips -->
+  <rect x="32" y="246" width="94" height="24" rx="12" fill="#2A1D0D" stroke="#FFA31A"/>
+  <text x="79" y="262" font-family="Segoe UI, Inter, sans-serif" font-size="10" font-weight="700" fill="#FFA31A" text-anchor="middle">🎥 Орбита</text>
+
+  <rect x="132" y="246" width="96" height="24" rx="12" fill="#1B1B1B" stroke="#333333"/>
+  <text x="180" y="262" font-family="Segoe UI, Inter, sans-serif" font-size="10" font-weight="600" fill="#D1D5DB" text-anchor="middle">💨 Ветер</text>
+
+  <rect x="234" y="246" width="94" height="24" rx="12" fill="#1B1B1B" stroke="#333333"/>
+  <text x="281" y="262" font-family="Segoe UI, Inter, sans-serif" font-size="10" font-weight="600" fill="#D1D5DB" text-anchor="middle">👁 Взгляд</text>
+
+  <!-- Enhance Button -->
+  <rect x="32" y="282" width="296" height="32" rx="7" fill="#222222" stroke="#FFA31A" stroke-opacity="0.7"/>
+  <text x="180" y="302.5" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="700" fill="#FFA31A" text-anchor="middle">✨ Улучшить описание движения (LLM)</text>
+
+  <!-- Badge 2 -->
+  <circle cx="336" cy="98" r="13" fill="#FFA31A" filter="url(#orangeGlow)"/>
+  <text x="336" y="103" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="800" fill="#0A0A0A" text-anchor="middle">2</text>
+
+  <!-- Duration & Sound -->
+  <rect x="26" y="340" width="308" height="116" rx="8" fill="#181818" stroke="#262626"/>
+  <text x="38" y="362" font-family="Segoe UI, Inter, sans-serif" font-size="10.5" font-weight="600" fill="#9CA3AF">Длительность: 6 с</text>
+  <rect x="38" y="372" width="284" height="5" rx="2.5" fill="#262626"/>
+  <rect x="38" y="372" width="132" height="5" rx="2.5" fill="#FFA31A"/>
+  <text x="38" y="404" font-family="Segoe UI, Inter, sans-serif" font-size="10.5" font-weight="600" fill="#10B981">● Звук 32kHz включён</text>
+  <text x="38" y="428" font-family="Segoe UI, Inter, sans-serif" font-size="10" fill="#6B7280">Singularity V3 · INT8 VAE · SageAttention</text>
+
+  <rect x="26" y="472" width="308" height="40" rx="8" fill="url(#orangeGrad)"/>
+  <text x="180" y="497" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="800" fill="#0A0A0A" text-anchor="middle">▶ Оживить кадр</text>
+
+  <!-- Right Canvas with Animated Orange Motion Curves Over Portrait -->
+  <rect x="360" y="58" width="586" height="468" rx="12" fill="#141414" stroke="#2A2A2A"/>
+  <text x="378" y="82" font-family="Segoe UI, Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Траектория камеры и динамика сцены</text>
+
+  <g clip-path="url(#stageClip)">
+    <rect x="378" y="96" width="550" height="314" fill="url(#goldenSky)"/>
+    <circle cx="826" cy="156" r="58" fill="#FFE08A" fill-opacity="0.4"/>
+    <circle cx="826" cy="156" r="26" fill="#FFF4CC"/>
+    <path d="M378 332 Q520 288 680 322 T928 306 L928 410 L378 410 Z" fill="#3B1A22"/>
+
+    <!-- Portrait -->
+    <path d="M582 214 C582 162, 622 142, 654 154 C688 166, 700 206, 694 258 C688 286, 660 306, 640 306 C604 306, 582 260, 582 214 Z" fill="#2A1216"/>
+    <circle cx="640" cy="218" r="42" fill="#E8A986"/>
+    <path d="M598 212 C602 172, 646 160, 676 184 C692 204, 694 236, 682 264 C678 232, 666 206, 642 200 C616 196, 604 216, 598 232 Z" fill="#241013"/>
+    <path d="M548 410 C560 338, 592 304, 640 304 C688 304, 720 338, 732 410 Z" fill="#23141E"/>
+
+    <!-- Glowing Orange Motion Vectors / Curves -->
+    <!-- Camera Orbit Curve -->
+    <path d="M418 336 C480 286, 540 278, 610 292 C690 308, 780 286, 868 230" fill="none" stroke="#FFA31A" stroke-width="3.2" stroke-dasharray="10 6" filter="url(#orangeGlow)"/>
+    <polygon points="862,224 878,224 870,238" fill="#FFA31A"/>
+
+    <!-- Hair Wind Flow Curves -->
+    <path d="M684 186 C724 176, 756 182, 792 168" fill="none" stroke="#FFD066" stroke-width="2.4" filter="url(#orangeGlow)"/>
+    <polygon points="788,163 800,166 791,174" fill="#FFD066"/>
+    <path d="M692 214 C732 208, 764 216, 804 202" fill="none" stroke="#FFA31A" stroke-width="2.2"/>
+    <polygon points="800,197 812,200 803,208" fill="#FFA31A"/>
+
+    <!-- Head Turn Arc -->
+    <path d="M604 216 A46 46 0 0 1 662 180" fill="none" stroke="#10B981" stroke-width="2.5"/>
+    <polygon points="659,174 670,180 659,186" fill="#10B981"/>
+
+    <!-- Overlay Badges -->
+    <rect x="404" y="346" width="144" height="24" rx="6" fill="#0A0A0A" fill-opacity="0.78" stroke="#FFA31A"/>
+    <text x="476" y="362" font-family="Segoe UI, Inter, sans-serif" font-size="10" font-weight="700" fill="#FFA31A" text-anchor="middle">🎥 Облет камеры →</text>
+
+    <rect x="742" y="130" width="154" height="24" rx="6" fill="#0A0A0A" fill-opacity="0.78" stroke="#FFD066"/>
+    <text x="819" y="146" font-family="Segoe UI, Inter, sans-serif" font-size="10" font-weight="700" fill="#FFD066" text-anchor="middle">💨 Ветер и волосы</text>
+  </g>
+  <rect x="378" y="96" width="550" height="314" rx="10" fill="none" stroke="#2F2F2F"/>
+
+  <!-- Bottom Explanation Card -->
+  <rect x="378" y="428" width="550" height="80" rx="10" fill="#1B1B1B" stroke="#2A2A2A"/>
+  <circle cx="408" cy="468" r="14" fill="#FFA31A"/>
+  <text x="408" y="473" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="800" fill="#0A0A0A" text-anchor="middle">2</text>
+  <text x="436" y="463" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Опишите движение камеры, мимику и атмосферу</text>
+  <text x="436" y="484" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#9CA3AF">Не пересказывайте внешность с фото — фокусируйтесь на действии, ветре и звуке</text>
+</svg>
