@@ -8,6 +8,7 @@
 [![Платформа](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-1B1B1B?style=flat-square)](#системные-требования)
 [![Стек](https://img.shields.io/badge/stack-Tauri%202%20%2B%20Rust%20%2B%20React-1B1B1B?style=flat-square)](#сборка-из-исходного-кода)
 [![Лицензия](https://img.shields.io/badge/license-Open%20Source%20%2B%20RAIL-1B1B1B?style=flat-square)](LICENSE_RU.md)
+[![Telegram](https://img.shields.io/badge/Telegram-Канал-2CA5E0?logo=telegram&logoColor=white)](https://t.me/xaxix_studio)
 
 [English](README.md) | **Русский**
 
@@ -105,6 +106,10 @@ npm run tauri build
 npm run check:i18n          # Проверка ключей локализации RU/EN
 npm run check:assistant-kb  # Проверка базы знаний встроенного ассистента
 ```
+
+### 💬 Сообщество и обновления
+* **Telegram-канал:** [t.me/xaxix_studio](https://t.me/xaxix_studio) — анонсы релизов, новости разработки и обратная связь.
+* **Баг-репорты и идеи:** [GitHub Issues](https://github.com/mrtek/xaxix-studio/issues)
 
 ## Поддержать проект
 

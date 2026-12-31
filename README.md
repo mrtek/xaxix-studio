@@ -8,6 +8,7 @@
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-1B1B1B?style=flat-square)](#system-requirements)
 [![Stack](https://img.shields.io/badge/stack-Tauri%202%20%2B%20Rust%20%2B%20React-1B1B1B?style=flat-square)](#building-from-source)
 [![License](https://img.shields.io/badge/license-Open%20Source%20%2B%20RAIL-1B1B1B?style=flat-square)](LICENSE)
+[![Telegram](https://img.shields.io/badge/Telegram-Channel-2CA5E0?logo=telegram&logoColor=white)](https://t.me/xaxix_studio)
 
 **English** | [Русский](README_RU.md)
 
@@ -103,6 +104,10 @@ Useful validation scripts:
 npm run check:i18n          # Verify RU/EN translation keys
 npm run check:assistant-kb  # Validate built-in assistant knowledge base
 ```
+
+### 💬 Community & Updates
+* **Telegram Channel:** [t.me/xaxix_studio](https://t.me/xaxix_studio) — releases, dev updates, and community feedback.
+* **Bug Reports & Ideas:** [GitHub Issues](https://github.com/mrtek/xaxix-studio/issues)
 
 ## Support the Project
 
