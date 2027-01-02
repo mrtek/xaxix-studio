@@ -107,6 +107,7 @@ npm run check:assistant-kb  # Validate built-in assistant knowledge base
 ```
 
 ### 💬 Community & Updates
+* **User Manual:** [English (PDF)](docs/XAXiX_Studio_Manual_EN.pdf) · [Русский (PDF)](docs/XAXiX_Studio_Manual_RU.pdf)
 * **Telegram Channel:** [t.me/xaxix_studio](https://t.me/xaxix_studio) — releases, dev updates, and community feedback.
 * **Bug Reports & Ideas:** [GitHub Issues](https://github.com/mrtek/xaxix-studio/issues)
 

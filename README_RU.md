@@ -109,6 +109,7 @@ npm run check:assistant-kb  # Проверка базы знаний встро�
 ```
 
 ### 💬 Сообщество и обновления
+* **Руководство пользователя:** [Русский (PDF)](docs/XAXiX_Studio_Manual_RU.pdf) · [English (PDF)](docs/XAXiX_Studio_Manual_EN.pdf)
 * **Telegram-канал:** [t.me/xaxix_studio](https://t.me/xaxix_studio) — анонсы релизов, новости разработки и обратная связь.
 * **Баг-репорты и идеи:** [GitHub Issues](https://github.com/mrtek/xaxix-studio/issues)
 
