@@ -330,7 +330,218 @@ pub fn bind_scene_prompt_handles_to_pictures(
         out = rebuilt;
     }
 
+    // Remove leftover raw `@handle` tokens for Bible assets that have no uploaded image slot.
     out
+}
+
+/// Replaces or strips `@handle` tokens in `prompt` for Bible assets that do not have an uploaded
+/// visual reference slot (e.g. `image_paths: []`), so raw handles never leak into ComfyUI.
+pub fn strip_unresolved_asset_handles(
+    prompt: &str,
+    bible: &[crate::director::DirectorBibleAsset],
+    resolved: &ResolvedScenePictures,
+) -> String {
+    if !prompt.contains('@') || bible.is_empty() {
+        return prompt.to_string();
+    }
+    let resolved_handles: std::collections::HashSet<String> = resolved
+        .slots
+        .iter()
+        .map(|s| {
+            let h = s.handle.trim().to_lowercase();
+            if h.starts_with('@') {
+                h
+            } else {
+                format!("@{h}")
+            }
+        })
+        .collect();
+
+    let mut replacements: Vec<(String, String)> = Vec::new();
+    for asset in bible {
+        let raw_h = asset.handle.trim();
+        let norm_h = if raw_h.is_empty() {
+            format!("@{}", asset.id)
+        } else if raw_h.starts_with('@') {
+            raw_h.to_string()
+        } else {
+            format!("@{raw_h}")
+        };
+        let key_lower = norm_h.to_lowercase();
+        if resolved_handles.contains(&key_lower) {
+            continue;
+        }
+        let name = asset.name.trim();
+        let replacement = if !name.is_empty()
+            && !name.chars().any(|c| matches!(c, '\u{0400}'..='\u{04FF}'))
+            && !name.contains('@')
+        {
+            name.to_string()
+        } else {
+            match asset.kind {
+                BibleAssetKind::Character => "the character".to_string(),
+                BibleAssetKind::Location => "the setting".to_string(),
+                BibleAssetKind::Prop => "the object".to_string(),
+            }
+        };
+        replacements.push((key_lower, replacement));
+    }
+    if replacements.is_empty() {
+        return prompt.to_string();
+    }
+    replacements.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
+
+    let mut out = prompt.to_string();
+    for (needle_lower, target) in replacements {
+        let needle_chars: Vec<char> = needle_lower.chars().flat_map(|c| c.to_lowercase()).collect();
+        if needle_chars.is_empty() {
+            continue;
+        }
+        let hay_chars: Vec<(usize, char)> = out.char_indices().collect();
+        let mut rebuilt = String::with_capacity(out.len());
+        let mut i = 0usize;
+        while i < hay_chars.len() {
+            let left_ok = i == 0
+                || (!hay_chars[i - 1].1.is_alphanumeric() && hay_chars[i - 1].1 != '_');
+            if left_ok {
+                let mut j = i;
+                let mut n_idx = 0usize;
+                let mut ok = true;
+                while j < hay_chars.len() && n_idx < needle_chars.len() {
+                    for ch in hay_chars[j].1.to_lowercase() {
+                        if n_idx >= needle_chars.len() || ch != needle_chars[n_idx] {
+                            ok = false;
+                            break;
+                        }
+                        n_idx += 1;
+                    }
+                    if !ok {
+                        break;
+                    }
+                    j += 1;
+                }
+                if ok && n_idx == needle_chars.len() {
+                    let right_ok = j >= hay_chars.len()
+                        || (!hay_chars[j].1.is_alphanumeric() && hay_chars[j].1 != '_');
+                    if right_ok {
+                        rebuilt.push_str(&target);
+                        i = j;
+                        continue;
+                    }
+                }
+            }
+            rebuilt.push(hay_chars[i].1);
+            i += 1;
+        }
+        out = rebuilt;
+    }
+
+    while out.contains("  ") {
+        out = out.replace("  ", " ");
+    }
+    out.replace(" .", ".").replace(" ,", ",").trim().to_string()
+}
+
+/// Cleans leaked track-analysis tags, parenthetical Cyrillic notes, and internal `"passport"` terms
+/// from English Director prompts before sending them to translation or ComfyUI.
+pub fn sanitize_director_prompt_en_leaks(prompt: &str) -> String {
+    let mut s = prompt.trim().to_string();
+    if s.is_empty() {
+        return s;
+    }
+
+    // 1. Strip internal passport references
+    for bad in [
+        "from her passport",
+        "from his passport",
+        "from their passport",
+        "from the passport",
+        "in her passport",
+        "in his passport",
+        "in their passport",
+        "in the passport",
+        "her passport",
+        "his passport",
+        "their passport",
+    ] {
+        loop {
+            let lower = s.to_ascii_lowercase();
+            let Some(pos) = lower.find(bad) else {
+                break;
+            };
+            s.replace_range(pos..pos + bad.len(), "");
+        }
+    }
+
+    // 2. Strip parenthetical chunks containing energy stats or Cyrillic (e.g. "(энергия 21%)", "(energy 27%)", "(Проводка)", "(Ручная)")
+    let mut out = String::with_capacity(s.len());
+    let mut rest = s.as_str();
+    while let Some(open) = rest.find('(') {
+        out.push_str(&rest[..open]);
+        let after = &rest[open + 1..];
+        if let Some(close) = after.find(')') {
+            let inner = &after[..close];
+            let inner_low = inner.to_lowercase();
+            let has_cyrillic = inner.chars().any(|c| matches!(c, '\u{0400}'..='\u{04FF}'));
+            let is_energy = inner_low.contains("энерг") || inner_low.contains("energy");
+            let is_service_cam = matches!(
+                inner_low.trim(),
+                "проводка" | "ручная" | "статика" | "наезд" | "отъезд" | "панорама" | "облёт" | "облет"
+            );
+            if has_cyrillic && (is_energy || is_service_cam || inner.trim().len() <= 24) {
+                rest = &after[close + 1..];
+                continue;
+            }
+            if is_energy && inner_low.contains('%') {
+                rest = &after[close + 1..];
+                continue;
+            }
+            out.push('(');
+            out.push_str(inner);
+            out.push(')');
+            rest = &after[close + 1..];
+        } else {
+            out.push_str(&rest[open..]);
+            rest = "";
+            break;
+        }
+    }
+    out.push_str(rest);
+
+    // 3. Strip dangling section labels like "verse :" / "outro " right before stripped energy tags
+    for sec in ["intro:", "verse:", "chorus:", "bridge:", "outro:", "Section:"] {
+        loop {
+            let lower = out.to_ascii_lowercase();
+            let sec_low = sec.to_ascii_lowercase();
+            let Some(pos) = lower.find(&sec_low) else {
+                break;
+            };
+            // Only strip if followed by whitespace/end/dot
+            let end = pos + sec.len();
+            if end <= out.len() {
+                out.replace_range(pos..end, "");
+            } else {
+                break;
+            }
+        }
+    }
+
+    // Also strip standalone leading section label if the entire string is just e.g. "verse " or "outro "
+    let trimmed_low = out.trim().to_ascii_lowercase();
+    for sec in ["intro", "verse", "chorus", "bridge", "outro"] {
+        if trimmed_low == sec {
+            return String::new();
+        }
+    }
+
+    while out.contains("  ") {
+        out = out.replace("  ", " ");
+    }
+    out.replace(" .", ".")
+        .replace(" ,", ",")
+        .replace("..", ".")
+        .trim()
+        .to_string()
 }
 
 /// Filters resolved picture metadata down to only the indices that were successfully read and uploaded.
@@ -470,7 +681,12 @@ pub fn resolve_scene_bible_pictures(
         let mut used_card_panels = false;
         if let Some(ref card_id) = asset.character_card_id {
             if let Some(card) = cards.iter().find(|c| &c.id == card_id) {
-                for panel in &card.panels {
+                // Default to max 1 primary image per character in ref2va to prevent twin/clone spawning.
+                let primary_panel = card
+                    .panels
+                    .iter()
+                    .find(|p| !p.path.trim().is_empty());
+                if let Some(panel) = primary_panel {
                     let slot_tag = if !panel.role.trim().is_empty() {
                         panel.role.clone()
                     } else if !panel.label_ru.trim().is_empty() {
@@ -488,8 +704,7 @@ pub fn resolve_scene_bible_pictures(
                     ) {
                         pool.push(sl);
                     }
-                }
-                if pool.is_empty() && !card.image_path.trim().is_empty() {
+                } else if !card.image_path.trim().is_empty() {
                     if let Some(sl) = make_slot_if_unique(
                         &card.image_path,
                         Some(asset.id.clone()),
@@ -647,13 +862,8 @@ pub fn resolve_scene_bible_pictures(
         total += 1;
     }
 
-    // ── Pass 2a: round-robin extra character panels up to balanced cap ──
-    let soft_char_cap = match char_pools.len() {
-        0 => 0,
-        1 => 4,
-        2 => 3,
-        _ => 2,
-    };
+    // ── Pass 2a: keep max 1 primary image per character by default in ref2va ──
+    let soft_char_cap = if char_pools.is_empty() { 0 } else { 1 };
     while total < MAX_SLOTS {
         let mut progressed = false;
         for i in 0..char_pools.len() {
@@ -1137,6 +1347,7 @@ pub fn build_director_scene_workflow_v3(
     } else {
         scene.prompt_raw.clone()
     };
+    raw_prompt = sanitize_director_prompt_en_leaks(&raw_prompt);
 
     let framing_cam = format_shot_framing_and_camera_en(
         scene.shot_size.as_deref(),
@@ -1257,21 +1468,18 @@ pub fn build_director_scene_workflow_v3(
                     }
                 }
             }
-            let duet_singer = if active_chars.len() >= 2 {
+            let (singer_prefix, others_suffix) = if active_chars.len() >= 2 {
                 let idx = scene
                     .speaker_id
                     .as_deref()
                     .and_then(|sp| active_chars.iter().position(|(k, _)| k.eq_ignore_ascii_case(sp)))
                     .unwrap_or(0);
-                Some((idx + 1, active_chars[idx].1.clone()))
-            } else {
-                None
-            };
-            let (singer_prefix, others_suffix) = if let Some((subj_num, ref label)) = duet_singer {
                 (
-                    format!("<Subject {subj_num}> ({label})"),
+                    format!("<Subject {}> ({})", idx + 1, active_chars[idx].1),
                     " while other people in the frame do not sing.",
                 )
+            } else if active_chars.len() == 1 {
+                (format!("<Subject 1> ({})", active_chars[0].1), ".")
             } else {
                 ("The singer".to_string(), ".")
             };
@@ -1844,12 +2052,63 @@ pub async fn render_director_scene(
     };
 
     // 4d. If the user edited the Russian description on Step 3 (clearing prompt_en), translate it now
+    //     and immediately preserve Camera & framing + lipsync tags + save prompt_en to project.json.
     if project.scenes[scene_idx].prompt_en.trim().is_empty()
         && !project.scenes[scene_idx].prompt_raw.trim().is_empty()
     {
-        let translated = crate::commands::translate_ru_to_en_if_needed(&project.scenes[scene_idx].prompt_raw).await;
-        if !translated.trim().is_empty() {
-            project.scenes[scene_idx].prompt_en = translated;
+        let raw_clean = sanitize_director_prompt_en_leaks(&project.scenes[scene_idx].prompt_raw);
+        let translated = crate::commands::translate_ru_to_en_if_needed(&raw_clean).await;
+        let mut rebuilt = sanitize_director_prompt_en_leaks(&translated);
+        if !rebuilt.trim().is_empty() {
+            let framing_cam = format_shot_framing_and_camera_en(
+                project.scenes[scene_idx].shot_size.as_deref(),
+                project.scenes[scene_idx].camera_move.as_deref(),
+                &project.lookbook_camera,
+            );
+            if !framing_cam.is_empty()
+                && !rebuilt.to_ascii_lowercase().contains("camera & framing:")
+            {
+                rebuilt = format!("Camera & framing: {framing_cam}. {}", rebuilt.trim());
+            }
+            let suppress_detail = crate::director_planner::should_suppress_lipsync_for_detail_shot(
+                project.scenes[scene_idx].shot_size.as_deref(),
+                &rebuilt,
+                project.scenes[scene_idx].prompt_ru.as_deref(),
+            );
+            if project.project_mode == ProjectMode::MusicClip
+                && project.scenes[scene_idx].shot_type == ShotType::Lipsync
+                && !suppress_detail
+            {
+                let low = rebuilt.to_ascii_lowercase();
+                if !low.contains("[reference generation + audio reference]") {
+                    rebuilt = format!("[reference generation + audio reference] {}", rebuilt.trim());
+                }
+                if !low.contains("<audio 1>") {
+                    let speaker_label = project.scenes[scene_idx]
+                        .speaker_id
+                        .as_deref()
+                        .or_else(|| project.scenes[scene_idx].character_ids.first().map(|s| s.as_str()))
+                        .and_then(|cid| {
+                            project.bible_assets.iter().find(|a| {
+                                a.id.eq_ignore_ascii_case(cid) && a.kind == BibleAssetKind::Character
+                            })
+                        })
+                        .map(|a| {
+                            if !a.handle.trim().is_empty() {
+                                a.handle.trim().to_string()
+                            } else {
+                                a.name.trim().to_string()
+                            }
+                        })
+                        .unwrap_or_else(|| "The singer".to_string());
+                    rebuilt = format!(
+                        "{} {speaker_label} sings in sync with <Audio 1>.",
+                        rebuilt.trim()
+                    );
+                }
+            }
+            project.scenes[scene_idx].prompt_en = rebuilt;
+            let _ = save_director_project(workspace_path, project.clone());
         }
     }
 
@@ -1976,7 +2235,7 @@ pub async fn render_director_scene(
 
     // 7. Backend Execution (Genuine ComfyClient vs Safe Test Mock)
     let client = ComfyClient::new(None);
-    let server_available = client.is_server_available().await;
+    let server_available = client.wait_until_available(6, 1500).await;
     let is_test_mock_env = std::env::var("XAXIX_MOCK_COMFY")
         .map(|v| v == "1" || v.eq_ignore_ascii_case("true"))
         .unwrap_or(false);
@@ -2133,8 +2392,19 @@ pub async fn render_director_scene(
         if !uploaded_refs.is_empty() {
             scene_for_render.prompt_en =
                 bind_scene_prompt_handles_to_pictures(&scene_for_render.prompt_en, &uploaded_pics);
+            scene_for_render.prompt_en = strip_unresolved_asset_handles(
+                &scene_for_render.prompt_en,
+                &project.bible_assets,
+                &uploaded_pics,
+            );
             scene_for_render.prompt_en =
                 inject_picture_role_manifest_slots(&scene_for_render.prompt_en, &uploaded_pics.slots);
+        } else {
+            scene_for_render.prompt_en = strip_unresolved_asset_handles(
+                &scene_for_render.prompt_en,
+                &project.bible_assets,
+                &uploaded_pics,
+            );
         }
 
         let mut uploaded_refs_no_look: Vec<String> = Vec::new();
@@ -2394,11 +2664,12 @@ pub async fn render_director_scene(
     // 10. Save project state & notify frontend live so cards update immediately
     save_director_project(workspace_path, project)?;
 
-    // Release ComfyUI RAM cache after heavy Director video render (full unload if free RAM < 8 GB)
+    // Release ComfyUI RAM cache & history after heavy Director video render (full unload if free RAM < 8 GB)
     if !is_test_mock_env {
         let mut sys = sysinfo::System::new();
         sys.refresh_memory();
         let avail_gb = sys.available_memory() as f64 / (1024.0 * 1024.0 * 1024.0);
+        ComfyClient::new(None).clear_history().await;
         crate::comfy_client::free_comfy_memory(app, 8188, avail_gb < 8.0).await;
     }
 
@@ -2773,7 +3044,18 @@ pub async fn execute_director_comfy_workflow(
 
     if let Ok((ws_stream, _)) = connect_async(&ws_url).await {
         let (_write, mut read) = ws_stream.split();
-        while let Some(msg_res) = read.next().await {
+        loop {
+            let msg_res = match tokio::time::timeout(Duration::from_secs(180), read.next()).await {
+                Ok(Some(res)) => res,
+                Ok(None) => break,
+                Err(_) => {
+                    crate::logger::AppLogger::warn(
+                        "director",
+                        "WebSocket idle timeout (180s) — switching to /history polling fallback.",
+                    );
+                    break;
+                }
+            };
             match msg_res {
                 Ok(Message::Text(text)) => {
                     let Ok(parsed) = serde_json::from_str::<Value>(&text) else {
@@ -3061,6 +3343,8 @@ pub async fn render_director_project(
     let total = scene_ids.len();
 
     let start_cancel_epoch = crate::commands::GENERATION_CANCEL_EPOCH.load(std::sync::atomic::Ordering::SeqCst);
+    let mut failed_scenes: Vec<(usize, String, String)> = Vec::new();
+    let cleanup_client = ComfyClient::new(None);
 
     for (idx, scene_id) in scene_ids.into_iter().enumerate() {
         if crate::commands::GENERATION_CANCEL_EPOCH.load(std::sync::atomic::Ordering::SeqCst)
@@ -3089,7 +3373,68 @@ pub async fn render_director_project(
             );
         }
 
-        render_director_scene(workspace_path, project_id, &scene_id, app).await?;
+        let first_attempt = render_director_scene(workspace_path, project_id, &scene_id, app).await;
+        if let Err(first_err) = first_attempt {
+            let cancelled = crate::commands::GENERATION_CANCEL_EPOCH
+                .load(std::sync::atomic::Ordering::SeqCst)
+                != start_cancel_epoch
+                || first_err.to_lowercase().contains("отменена пользователем");
+            if cancelled {
+                crate::logger::AppLogger::info(
+                    "director",
+                    "Пакетная съёмка сцен остановлена пользователем.",
+                );
+                break;
+            }
+            crate::logger::AppLogger::warn(
+                "director",
+                &format!(
+                    "Сцена {}/{total} ({scene_id}) завершилась ошибкой, повторная попытка через 2с: {first_err}",
+                    idx + 1
+                ),
+            );
+            cleanup_client.clear_history().await;
+            tokio::time::sleep(Duration::from_secs(2)).await;
+
+            if let Err(second_err) =
+                render_director_scene(workspace_path, project_id, &scene_id, app).await
+            {
+                let cancelled_retry = crate::commands::GENERATION_CANCEL_EPOCH
+                    .load(std::sync::atomic::Ordering::SeqCst)
+                    != start_cancel_epoch
+                    || second_err.to_lowercase().contains("отменена пользователем");
+                if cancelled_retry {
+                    crate::logger::AppLogger::info(
+                        "director",
+                        "Пакетная съёмка сцен остановлена пользователем.",
+                    );
+                    break;
+                }
+                crate::logger::AppLogger::error(
+                    "director",
+                    &format!(
+                        "Сцена {}/{total} ({scene_id}) не удалась после повтора, продолжаем пакет: {second_err}",
+                        idx + 1
+                    ),
+                );
+                failed_scenes.push((idx + 1, scene_id.clone(), second_err));
+            }
+        }
+    }
+
+    if !failed_scenes.is_empty() {
+        let summary = failed_scenes
+            .iter()
+            .map(|(num, _id, err)| {
+                let short_err: String = err.chars().take(120).collect();
+                format!("#{num} ({short_err})")
+            })
+            .collect::<Vec<_>>()
+            .join(", ");
+        return Err(format!(
+            "Пакетная съёмка завершена, но не удалось снять {} сцен(ы): {summary}",
+            failed_scenes.len()
+        ));
     }
 
     get_director_project(workspace_path, project_id)
@@ -4880,5 +5225,130 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn test_strip_unresolved_asset_handles_removes_raw_empty_handles() {
+        let bible = vec![
+            DirectorBibleAsset {
+                id: "c1".into(),
+                kind: BibleAssetKind::Character,
+                name: "Anna".into(),
+                handle: "@char_1".into(),
+                description_ru: String::new(),
+                description_en: String::new(),
+                image_paths: vec!["anna.png".into()],
+                character_card_id: None,
+                acting_notes_ru: String::new(),
+                voice_prompt_en: String::new(),
+            },
+            DirectorBibleAsset {
+                id: "l1".into(),
+                kind: BibleAssetKind::Location,
+                name: "Комната с окном".into(),
+                handle: "@loc_window_room".into(),
+                description_ru: String::new(),
+                description_en: String::new(),
+                image_paths: vec![],
+                character_card_id: None,
+                acting_notes_ru: String::new(),
+                voice_prompt_en: String::new(),
+            },
+            DirectorBibleAsset {
+                id: "p1".into(),
+                kind: BibleAssetKind::Prop,
+                name: "Old Lantern".into(),
+                handle: "@prop_1".into(),
+                description_ru: String::new(),
+                description_en: String::new(),
+                image_paths: vec![],
+                character_card_id: None,
+                acting_notes_ru: String::new(),
+                voice_prompt_en: String::new(),
+            },
+        ];
+        let resolved = ResolvedScenePictures {
+            paths: vec!["anna.png".into()],
+            slot_labels: vec!["@char_1 (ref)".into()],
+            slots: vec![ResolvedPictureSlot {
+                path: "anna.png".into(),
+                asset_id: Some("c1".into()),
+                kind: Some(BibleAssetKind::Character),
+                handle: "@char_1".into(),
+                display_name: "Anna".into(),
+                slot_tag: "ref".into(),
+            }],
+        };
+
+        let out = strip_unresolved_asset_handles(
+            "Medium shot of <Subject 1> inside @loc_window_room holding @prop_1.",
+            &bible,
+            &resolved,
+        );
+        assert!(!out.contains("@loc_window_room"));
+        assert!(!out.contains("@prop_1"));
+        assert!(out.contains("the setting"));
+        assert!(out.contains("Old Lantern"));
+    }
+
+    #[test]
+    fn test_sanitize_director_prompt_en_leaks_strips_energy_cyrillic_and_passport() {
+        let raw = "verse (энергия 21%) Close-up of @char_1 smiling (Проводка) with jacket from her passport outro (energy 27%) (Ручная).";
+        let cleaned = sanitize_director_prompt_en_leaks(raw);
+        assert!(!cleaned.contains("энергия"));
+        assert!(!cleaned.contains("energy 27%"));
+        assert!(!cleaned.contains("Проводка"));
+        assert!(!cleaned.contains("Ручная"));
+        assert!(!cleaned.to_ascii_lowercase().contains("passport"));
+        assert!(cleaned.contains("Close-up of @char_1 smiling"));
+    }
+
+    #[test]
+    fn test_single_character_lipsync_binds_speaker_handle_not_the_singer() {
+        let mut project = sample_project(ProjectMode::MusicClip, false);
+        project.bible_assets = vec![DirectorBibleAsset {
+            id: "c1".into(),
+            kind: BibleAssetKind::Character,
+            name: "Elena".into(),
+            handle: "@char_1".into(),
+            description_ru: String::new(),
+            description_en: String::new(),
+            image_paths: vec!["elena.png".into()],
+            character_card_id: None,
+            acting_notes_ru: String::new(),
+            voice_prompt_en: String::new(),
+        }];
+        let mut scene = sample_scene("s_lip_one", 5, ContinuityMode::Shot, ShotType::Lipsync);
+        scene.character_ids = vec!["c1".into()];
+        scene.shot_size = Some("Крупный".into());
+        scene.prompt_en = "[reference generation + audio reference] Close-up of @char_1.".into();
+        let hw = resolve_video_hardware_config(16.0, true, false);
+        let wf = build_director_scene_workflow_v3(
+            &project,
+            &scene,
+            None,
+            &hw,
+            &["elena.png".into()],
+            &[],
+            &["aud.wav".into()],
+            None,
+            None,
+            Some("aud.wav"),
+            Some(7),
+            &DirectorWorkflowExtraOptions {
+                uploaded_slots: vec![ResolvedPictureSlot {
+                    path: "elena.png".into(),
+                    asset_id: Some("c1".into()),
+                    kind: Some(BibleAssetKind::Character),
+                    handle: "@char_1".into(),
+                    display_name: "Elena".into(),
+                    slot_tag: "ref".into(),
+                }],
+                ..Default::default()
+            },
+        );
+        let serialized = wf.to_string();
+        assert!(serialized.contains("<Subject 1> (@char_1) sings in frame-accurate lip-sync with <Audio 1>"));
+        assert!(!serialized.contains("The singer sings in frame-accurate lip-sync"));
     }
 }

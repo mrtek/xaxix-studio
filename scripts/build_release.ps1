@@ -59,9 +59,9 @@ Write-Host "Папка назначения:      " -NoNewline
 Write-Host $releasesDir -ForegroundColor DarkGray
 Write-Host "----------------------------------------------------------"
 
-# 2. Запуск сборки через tauri build
-Write-Host "Запуск: npx tauri build --bundles nsis ..." -ForegroundColor Yellow
-& npx tauri build --bundles nsis
+# 2. Запуск сборки через tauri build (строго без dev/qa-api features!)
+Write-Host "Запуск: npx tauri build --bundles nsis -- --no-default-features ..." -ForegroundColor Yellow
+& npx tauri build --bundles nsis -- --no-default-features
 
 if ($LASTEXITCODE -ne 0) {
     Write-Error "Ошибка сборки Tauri (код возврата: $LASTEXITCODE)"

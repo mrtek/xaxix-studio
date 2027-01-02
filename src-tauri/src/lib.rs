@@ -30,6 +30,7 @@ pub mod process_manager;
 pub mod prompt_agent;
 pub mod sheetsage;
 pub mod skills;
+pub mod updater;
 pub mod whisper;
 pub mod vram_arbiter;
 pub mod watermark;
@@ -201,6 +202,8 @@ pub fn run() {
             commands::update_qa_ui_snapshot,
             commands::complete_qa_action,
             commands::confirm_exit_app,
+            updater::check_for_updates,
+            updater::download_and_install_update,
             commands::get_eula_status,
             commands::accept_eula,
             commands::exit_app,

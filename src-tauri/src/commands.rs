@@ -10475,6 +10475,7 @@ pub async fn director_generate_script_and_bible(
                 asset.description_en.trim(),
                 &active_bible_engine,
                 &lookbook_lp_bible,
+                &project.visual_style,
             )
             .await;
         }
@@ -10687,16 +10688,46 @@ async fn enhance_bible_asset_prompt_en(
     fallback_en: &str,
     engine: &str,
     lookbook_lp: &str,
+    visual_style: &str,
 ) -> String {
+    let non_photo = crate::director_planner::is_non_photorealistic_style(visual_style);
+    let non_standing = crate::director_planner::description_has_non_standing_pose(ru_source);
+    let style_label = visual_style.trim();
     let framing_hint = match kind {
         crate::director::BibleAssetKind::Character => {
-            "Studio photograph portrait of a single character in a neutral relaxed standing pose and calm neutral expression against a flat neutral mid-grey backdrop, soft directional key light, photorealistic"
+            if non_photo {
+                if non_standing {
+                    format!(
+                        "Character illustration portrait in {style_label} style of a single character with a calm neutral expression against a flat neutral mid-grey backdrop, soft directional key light"
+                    )
+                } else {
+                    format!(
+                        "Character illustration portrait in {style_label} style of a single character in a neutral relaxed standing pose and calm neutral expression against a flat neutral mid-grey backdrop, soft directional key light"
+                    )
+                }
+            } else if non_standing {
+                "Studio photograph portrait of a single character with a calm neutral expression against a flat neutral mid-grey backdrop, soft directional key light, photorealistic".to_string()
+            } else {
+                "Studio photograph portrait of a single character in a neutral relaxed standing pose and calm neutral expression against a flat neutral mid-grey backdrop, soft directional key light, photorealistic".to_string()
+            }
         }
         crate::director::BibleAssetKind::Location => {
-            "Wide eye-level establishing photograph of an empty deserted space with consistent materials and physically matching light sources, rule of thirds, photorealistic"
+            if non_photo {
+                format!(
+                    "Wide eye-level establishing 2D animation background illustration in {style_label} style of an empty deserted space with consistent materials and physically matching light sources, rule of thirds"
+                )
+            } else {
+                "Wide eye-level establishing photograph of an empty deserted space with consistent materials and physically matching light sources, rule of thirds, photorealistic".to_string()
+            }
         }
         crate::director::BibleAssetKind::Prop => {
-            "Photorealistic three-quarter eye-level photo of the object resting naturally on its surface or support against a neutral matte background, soft directional studio lighting"
+            if non_photo {
+                format!(
+                    "Clean three-quarter eye-level illustration in {style_label} style of the object resting naturally on its surface or support against a neutral matte background, soft directional lighting"
+                )
+            } else {
+                "Photorealistic three-quarter eye-level photo of the object resting naturally on its surface or support against a neutral matte background, soft directional studio lighting".to_string()
+            }
         }
     };
     let mut combined = format!("{framing_hint}. Description: {}", ru_source.trim());
@@ -10716,16 +10747,31 @@ async fn enhance_bible_asset_prompt_en(
 
     match crate::prompt_agent::execute_enhance_prompt(req).await {
         Ok(res) if !res.prompt_en.trim().is_empty() => {
-            crate::director_planner::sanitize_bible_image_prompt(&res.prompt_en, kind)
+            crate::director_planner::sanitize_bible_image_prompt_with_style(
+                &res.prompt_en,
+                kind,
+                visual_style,
+                ru_source,
+            )
         }
         Ok(_) => {
             if !fallback_en.trim().is_empty()
                 && !fallback_en.chars().any(|c| matches!(c, '\u{0400}'..='\u{04FF}'))
             {
-                crate::director_planner::sanitize_bible_image_prompt(fallback_en, kind)
+                crate::director_planner::sanitize_bible_image_prompt_with_style(
+                    fallback_en,
+                    kind,
+                    visual_style,
+                    ru_source,
+                )
             } else {
                 let translated = translate_ru_to_en_if_needed(ru_source).await;
-                crate::director_planner::sanitize_bible_image_prompt(&translated, kind)
+                crate::director_planner::sanitize_bible_image_prompt_with_style(
+                    &translated,
+                    kind,
+                    visual_style,
+                    ru_source,
+                )
             }
         }
         Err(err) => {
@@ -10736,10 +10782,20 @@ async fn enhance_bible_asset_prompt_en(
             if !fallback_en.trim().is_empty()
                 && !fallback_en.chars().any(|c| matches!(c, '\u{0400}'..='\u{04FF}'))
             {
-                crate::director_planner::sanitize_bible_image_prompt(fallback_en, kind)
+                crate::director_planner::sanitize_bible_image_prompt_with_style(
+                    fallback_en,
+                    kind,
+                    visual_style,
+                    ru_source,
+                )
             } else {
                 let translated = translate_ru_to_en_if_needed(ru_source).await;
-                crate::director_planner::sanitize_bible_image_prompt(&translated, kind)
+                crate::director_planner::sanitize_bible_image_prompt_with_style(
+                    &translated,
+                    kind,
+                    visual_style,
+                    ru_source,
+                )
             }
         }
     }
@@ -10805,6 +10861,7 @@ pub async fn rebuild_director_bible_asset_prompt_en(
         &fallback_en,
         &engine,
         &lookbook_lp,
+        &project.visual_style,
     )
     .await;
 
@@ -10869,13 +10926,19 @@ pub async fn generate_director_bible_asset_image(
                 "",
                 &engine,
                 &lookbook_lp,
+                &project.visual_style,
             )
             .await;
             translated_en_to_save = Some(rebuilt.clone());
             rebuilt
         }
     };
-    let mut prompt = crate::director_planner::sanitize_bible_image_prompt(&raw_prompt, asset.kind);
+    let mut prompt = crate::director_planner::sanitize_bible_image_prompt_with_style(
+        &raw_prompt,
+        asset.kind,
+        &project.visual_style,
+        &asset.description_ru,
+    );
     if asset.kind != crate::director::BibleAssetKind::Character
         && !lookbook_lp.is_empty()
         && !prompt.to_lowercase().contains(&lookbook_lp.to_lowercase())
@@ -13022,12 +13085,49 @@ pub fn parse_mymemory_response(json_str: &str) -> Result<String, String> {
         .ok_or_else(|| "Пустой перевод от MyMemory".to_string())
 }
 
+pub(crate) fn preprocess_ru_for_director_translate(text: &str) -> String {
+    let mut s = crate::workflows_director::sanitize_director_prompt_en_leaks(text);
+    let low = s.to_lowercase();
+    // Fix cinema terms that machine translators mangle ("проводка" -> "conduct", "фонарь" -> "lighthouse")
+    if low.contains("проводк") {
+        s = s
+            .replace("Проводка", "плавное слежение камеры (tracking shot)")
+            .replace("проводка", "плавное слежение камеры (tracking shot)")
+            .replace("проводку", "плавное слежение камеры (tracking shot)")
+            .replace("проводки", "плавного слежения камеры");
+    }
+    if low.contains("фонар") && !low.contains("маяк") {
+        s = s
+            .replace("Фонарь", "Уличный фонарь")
+            .replace("фонарь", "уличный фонарь");
+    }
+    s
+}
+
+pub(crate) fn postprocess_en_director_translation(ru_source: &str, en_translated: &str) -> String {
+    let mut s = crate::workflows_director::sanitize_director_prompt_en_leaks(en_translated);
+    let ru_low = ru_source.to_lowercase();
+    // Fix Google Translate artifacts for cinema terms
+    if ru_low.contains("проводк") {
+        for bad in ["wiring", "conduct"] {
+            s = s.replace(bad, "tracking shot");
+        }
+    }
+    if ru_low.contains("фонар") && !ru_low.contains("маяк") {
+        for bad in ["lighthouse", "Lighthouse"] {
+            s = s.replace(bad, "streetlamp");
+        }
+    }
+    s
+}
+
 pub(crate) async fn translate_ru_to_en_if_needed(text: &str) -> String {
     let trimmed = text.trim();
     let has_cyrillic = trimmed.chars().any(|c| ('\u{0400}'..='\u{04FF}').contains(&c));
     if trimmed.is_empty() || !has_cyrillic {
         return trimmed.to_string();
     }
+    let preprocessed = preprocess_ru_for_director_translate(trimmed);
     let Ok(client) = reqwest::Client::builder()
         .timeout(std::time::Duration::from_secs(6))
         .user_agent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
@@ -13041,7 +13141,7 @@ pub(crate) async fn translate_ru_to_en_if_needed(text: &str) -> String {
             ("client", "dict-chrome-ex"),
             ("sl", "ru"),
             ("tl", "en"),
-            ("q", trimmed),
+            ("q", preprocessed.as_str()),
         ])
         .send()
         .await
@@ -13050,7 +13150,7 @@ pub(crate) async fn translate_ru_to_en_if_needed(text: &str) -> String {
             if let Ok(body) = resp.text().await {
                 if let Ok(translated) = parse_google_translate_response(&body) {
                     if !translated.trim().is_empty() {
-                        return translated;
+                        return postprocess_en_director_translation(trimmed, &translated);
                     }
                 }
             }

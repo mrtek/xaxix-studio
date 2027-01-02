@@ -19,6 +19,7 @@ import { DiagnosticModal } from "./components/modals/DiagnosticModal";
 import { GlobalTooltipHost } from "./components/GlobalTooltipHost";
 import { EulaModal, CURRENT_EULA_VERSION } from "./components/EulaModal";
 import { SupportModal } from "./components/SupportModal";
+import { UpdateModal } from "./components/UpdateModal";
 import { ComparisonGridModal } from "./components/modals/ComparisonGridModal";
 import { JobQueueDrawer } from "./components/modals/JobQueueDrawer";
 import {
@@ -57,6 +58,8 @@ import {
   InstallProgressPayload,
 } from "./types/installer";
 import {
+  UpdateCheckResult,
+  checkForUpdates,
   applyEditSmartPreset,
   appendClientLog,
   DevApiStatus,
@@ -193,6 +196,116 @@ export default function App() {
   const [currentView, setCurrentView] = useState<AppView>("wizard");
   const [activeNav, setActiveNav] = useState<SidebarNavId>("images");
   const [isSupportModalOpen, setIsSupportModalOpen] = useState(false);
+  const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
+  const [updateCheckOnStartup, setUpdateCheckOnStartup] = useState<boolean>(() => {
+    try {
+      const v = localStorage.getItem("xaxix_update_check_on_startup");
+      return v === null ? true : v === "1";
+    } catch {
+      return true;
+    }
+  });
+  const [updateIncludePrereleases, setUpdateIncludePrereleases] = useState<boolean>(() => {
+    try {
+      const v = localStorage.getItem("xaxix_update_include_prereleases");
+      return v === null ? true : v === "1";
+    } catch {
+      return true;
+    }
+  });
+  const [skippedUpdateTag, setSkippedUpdateTag] = useState<string>(() => {
+    try {
+      return localStorage.getItem("xaxix_update_skipped_version") || "";
+    } catch {
+      return "";
+    }
+  });
+  const [availableUpdate, setAvailableUpdate] = useState<UpdateCheckResult | null>(null);
+  const [isCheckingUpdate, setIsCheckingUpdate] = useState(false);
+  const [updateCheckStatus, setUpdateCheckStatus] = useState<
+    "idle" | "up_to_date" | "available" | "error"
+  >("idle");
+  const [updateCheckError, setUpdateCheckError] = useState<string | null>(null);
+
+  const handleToggleUpdateCheckOnStartup = useCallback((next: boolean) => {
+    setUpdateCheckOnStartup(next);
+    try {
+      localStorage.setItem("xaxix_update_check_on_startup", next ? "1" : "0");
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const handleToggleUpdateIncludePrereleases = useCallback((next: boolean) => {
+    setUpdateIncludePrereleases(next);
+    try {
+      localStorage.setItem("xaxix_update_include_prereleases", next ? "1" : "0");
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const handleSkipUpdateVersion = useCallback((tag: string) => {
+    setSkippedUpdateTag(tag);
+    setAvailableUpdate(null);
+    setUpdateCheckStatus("idle");
+    try {
+      localStorage.setItem("xaxix_update_skipped_version", tag);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const handleCheckUpdatesManual = useCallback(async () => {
+    if (!isTauri()) return;
+    setIsCheckingUpdate(true);
+    setUpdateCheckError(null);
+    try {
+      const res = await checkForUpdates(updateIncludePrereleases);
+      if (res.update_available) {
+        setAvailableUpdate(res);
+        setUpdateCheckStatus("available");
+        if (skippedUpdateTag === res.tag_name) {
+          setSkippedUpdateTag("");
+          try {
+            localStorage.removeItem("xaxix_update_skipped_version");
+          } catch {
+            // ignore
+          }
+        }
+      } else {
+        setAvailableUpdate(null);
+        setUpdateCheckStatus("up_to_date");
+      }
+    } catch (e: unknown) {
+      setUpdateCheckStatus("error");
+      setUpdateCheckError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setIsCheckingUpdate(false);
+    }
+  }, [updateIncludePrereleases, skippedUpdateTag]);
+
+  useEffect(() => {
+    if (!isTauri() || !updateCheckOnStartup) return;
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      checkForUpdates(updateIncludePrereleases)
+        .then((res) => {
+          if (cancelled) return;
+          if (res.update_available && res.tag_name !== skippedUpdateTag) {
+            setAvailableUpdate(res);
+            setUpdateCheckStatus("available");
+          }
+        })
+        .catch((err) => {
+          console.debug("[Updater] silent startup check failed:", err);
+        });
+    }, 4000);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [updateCheckOnStartup, updateIncludePrereleases, skippedUpdateTag]);
   const [settingsInitialTab, setSettingsInitialTab] = useState<
     "general" | "components" | "skills" | "watermark"
   >("general");
@@ -4782,6 +4895,8 @@ export default function App() {
           specs={specs}
           isGenerationBusy={isAnyJobRunning}
           onOpenSupport={() => setIsSupportModalOpen(true)}
+          availableUpdate={availableUpdate}
+          onOpenUpdateModal={() => setIsUpdateModalOpen(true)}
         />
 
         {/* View Switcher: Wizard vs Settings vs LoRA Manager vs Studio */}
@@ -4831,6 +4946,16 @@ export default function App() {
             onWatermarkConfigChange={setWatermarkConfig}
             isQwen21Installed={isQwen21Installed}
             onOpenSupport={() => setIsSupportModalOpen(true)}
+            updateCheckOnStartup={updateCheckOnStartup}
+            onToggleUpdateCheckOnStartup={handleToggleUpdateCheckOnStartup}
+            updateIncludePrereleases={updateIncludePrereleases}
+            onToggleUpdateIncludePrereleases={handleToggleUpdateIncludePrereleases}
+            availableUpdate={availableUpdate}
+            isCheckingUpdate={isCheckingUpdate}
+            updateCheckStatus={updateCheckStatus}
+            updateCheckError={updateCheckError}
+            onCheckUpdatesManual={() => void handleCheckUpdatesManual()}
+            onOpenUpdateModal={() => setIsUpdateModalOpen(true)}
             onTriggerInstall={() => {
               setCurrentView("wizard");
               addLog(t("assets.app.logNavWizard"), "info");
@@ -5935,6 +6060,13 @@ export default function App() {
       <SupportModal
         isOpen={isSupportModalOpen}
         onClose={() => setIsSupportModalOpen(false)}
+      />
+      <UpdateModal
+        isOpen={isUpdateModalOpen}
+        onClose={() => setIsUpdateModalOpen(false)}
+        updateInfo={availableUpdate}
+        isGenerationBusy={isAnyJobRunning}
+        onSkipVersion={handleSkipUpdateVersion}
       />
 
       <GlobalTooltipHost />

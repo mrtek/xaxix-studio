@@ -4,7 +4,7 @@
 
 **Локальная десктопная студия для генерации ИИ-изображений и видео**
 
-[![Версия](https://img.shields.io/badge/version-0.1.51--beta-FFA31A?style=flat-square)](CHANGELOG.md)
+[![Версия](https://img.shields.io/badge/version-0.1.52--beta-FFA31A?style=flat-square)](CHANGELOG.md)
 [![Платформа](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-1B1B1B?style=flat-square)](#системные-требования)
 [![Стек](https://img.shields.io/badge/stack-Tauri%202%20%2B%20Rust%20%2B%20React-1B1B1B?style=flat-square)](#сборка-из-исходного-кода)
 [![Лицензия](https://img.shields.io/badge/license-Open%20Source%20%2B%20RAIL-1B1B1B?style=flat-square)](LICENSE_RU.md)
@@ -82,10 +82,11 @@
 1. Скачайте актуальный NSIS-установщик `XAXiX Studio` (`.exe`) и файл с контрольной суммой `SHA-256` со страницы релизов.
 2. Проверьте целостность файла в PowerShell:
    ```powershell
-   Get-FileHash .\XAXiX_Studio_v0.1.51_beta.exe -Algorithm SHA256
+   Get-FileHash .\XAXiX_Studio_v0.1.52_beta.exe -Algorithm SHA256
    ```
 3. Запустите установщик (установка для текущего пользователя, выбор языка English / Русский).
 4. Откройте **XAXiX Studio**, выберите рекомендуемую рабочую папку (например, `G:\XAXiX_Workspace\`) и запустите установку базовых движков и моделей под профиль вашей видеокарты.
+5. **Обновления:** встроенная проверка и установка релизов с GitHub (**Настройки → Основные → Обновления**, поддержка `Pre-release` и автоматическая проверка `SHA256SUMS.txt` перед запуском установщика).
 
 ### Вариант 2: Сборка из исходного кода
 

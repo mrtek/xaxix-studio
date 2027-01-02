@@ -5613,7 +5613,7 @@ dependencies = [
 
 [[package]]
 name = "xaxix-studio"
-version = "0.1.51-beta"
+version = "0.1.52-beta"
 dependencies = [
  "base64 0.22.1",
  "futures-util",
@@ -5622,6 +5622,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sevenz-rust",
+ "sha2 0.10.9",
  "sysinfo",
  "tauri",
  "tauri-build",

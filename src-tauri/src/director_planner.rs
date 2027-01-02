@@ -103,7 +103,10 @@ Rules:
 - States not transitions: start characters already inside the action (5s = 1 beat, 8-10s = 1-2 beats). No counted repetitions.
 - Camera & lighting: describe framing/movement and light direction/palette from the provided Lookbook — NEVER name camera/lens/film brands (ARRI, Cooke, Kodak, 35mm, 50mm, f/1.4, f/2.0).
 - continuity_mode: "shot" for new angle/cut/first shot of scene; "context" only to seamlessly continue the previous shot in the same location.
-- Use ONLY character_ids, location_id, and prop_ids from the provided BIBLE whitelist.
+- Use ONLY character_ids, location_id, and prop_ids from the provided BIBLE whitelist. When a prop from BIBLE WHITELIST appears in the shot, include its id in prop_ids and reference its @handle in prompt_en.
+- Maximum 1-2 simple physical actions per shot (never cram 4-5 actions into a single 5-10s shot).
+- Single coherent camera perspective per shot: NEVER combine contradictory angles in one frame (e.g. driver's face from the front + passengers from behind simultaneously).
+- NEVER include Cyrillic words, internal terms like "passport", or track analysis tags (e.g. "verse (energy 21%)") in prompt_en.
 - NEVER reference <Video 1> or <Audio 1> in story film shots.
 - Refer to characters, locations, and props inside prompt_en using their EXACT @handle from BIBLE WHITELIST (e.g. @igomoto, @katya, @loc_1) instead of hardcoding <Picture 1> or <Picture 2>; the studio automatically binds each @handle to its exact <Subject K> or <Picture M> slot before rendering.
 - When 2+ characters appear in a shot, list ALL visible character ids in character_ids and set speaker_id to the single speaking character (or null if silent).
@@ -166,7 +169,10 @@ Rules:
 - For instrumental "story" slots (vocal_active=false): use dynamic wide, detail, tracking, or aerial-feel shots; do NOT mention <Audio 1>, singing, or lipsync.
 - NEVER include word-count or length annotations in parentheses inside any JSON field value.
 - NEVER name camera/lens/film brands (ARRI, Cooke, Kodak, 35mm, 50mm, f/1.4, f/2.0).
-- Use ONLY character_ids, location_id, and prop_ids from the provided BIBLE whitelist.
+- Use ONLY character_ids, location_id, and prop_ids from the provided BIBLE whitelist. When a prop from BIBLE WHITELIST appears in the shot, include its id in prop_ids and reference its @handle in prompt_en.
+- Maximum 1-2 simple physical actions per shot (never cram 4-5 actions into a single 5-10s shot).
+- Single coherent camera perspective per shot: NEVER combine contradictory angles in one frame (e.g. driver's face from the front + passengers from behind simultaneously).
+- NEVER include Cyrillic words, internal terms like "passport", or track analysis tags (e.g. "verse (energy 21%)") in prompt_en.
 - NEVER mention <Video 1> or <Video 2>.
 - Match visual intensity to slot energy (low=calm/slow, mid=groovy, high=dynamic).
 - LITERAL MOTION: Translate speed/force metaphors into physical motion only unless literal VFX are explicitly requested.
@@ -1360,7 +1366,7 @@ pub fn sanitize_bible_references(
             .as_deref()
             .and_then(|l| resolve(l, BibleAssetKind::Location));
 
-        // Strict prop scoping: attach prop only if its @handle/name/id appears in the shot prompt
+        // Strict prop scoping + auto-populate: attach any Bible prop mentioned by @handle/name/id in the shot prompt
         let mut prop_seen = HashSet::new();
         let mut props = Vec::new();
         for p in &shot.prop_ids {
@@ -1376,6 +1382,16 @@ pub fn sanitize_bible_references(
                 };
                 if keep && prop_seen.insert(id.clone()) {
                     props.push(id);
+                }
+            }
+        }
+        if has_prompt {
+            for asset in bible {
+                if asset.kind == BibleAssetKind::Prop
+                    && asset_mentioned_in_prompt(&combined_prompt, asset)
+                    && prop_seen.insert(asset.id.clone())
+                {
+                    props.push(asset.id.clone());
                 }
             }
         }
@@ -1543,6 +1559,103 @@ pub fn should_suppress_lipsync_for_detail_shot(
     is_detail_shot_size(shot_size)
         && (prompt_focuses_on_hands_or_object(prompt_en, prompt_ru)
             || !prompt_mentions_face_or_lips(prompt_en, prompt_ru))
+}
+
+/// Returns true if `visual_style` indicates a non-photorealistic medium (anime, 2D, illustration, etc.).
+pub fn is_non_photorealistic_style(visual_style: &str) -> bool {
+    let low = visual_style.trim().to_lowercase();
+    if low.is_empty() {
+        return false;
+    }
+    [
+        "anime", "аниме", "2d", "2д", "illustration", "иллюстрац", "cartoon", "мульт",
+        "comic", "комикс", "manga", "манга", "cel-shaded", "cel shaded", "watercolor",
+        "акварел", "oil painting", "живопис", "pixel art", "пиксель", "sketch", "скетч",
+        "3d animation", "pixar", "ghibli", "flat art", "vector", "вектор",
+    ]
+    .iter()
+    .any(|kw| low.contains(kw))
+}
+
+/// Returns true if the description specifies a sitting, lying, kneeling, or otherwise non-standing pose.
+pub fn description_has_non_standing_pose(desc: &str) -> bool {
+    let low = desc.trim().to_lowercase();
+    if low.is_empty() {
+        return false;
+    }
+    [
+        "сидит", "сидя", "присел", "лежит", "лёжа", "лежа", "на полу", "на диване",
+        "на стуле", "на кровати", "на коленях", "sitting", "seated", "lying",
+        "kneeling", "crouching", "on the floor", "on a chair", "on the bed", "on a sofa",
+    ]
+    .iter()
+    .any(|kw| low.contains(kw))
+}
+
+/// Style- and pose-aware sanitizer for Bible asset image prompts.
+pub fn sanitize_bible_image_prompt_with_style(
+    prompt: &str,
+    kind: BibleAssetKind,
+    visual_style: &str,
+    ru_source: &str,
+) -> String {
+    let mut s = sanitize_bible_image_prompt(prompt, kind);
+
+    // Remove empty dangling style tails like "in style."
+    for tail in [
+        "in  style.",
+        "in style.",
+        "in  style,",
+        "in style,",
+        ", in style",
+        " in style",
+    ] {
+        s = replace_case_insensitive(&s, tail, "");
+    }
+
+    if is_non_photorealistic_style(visual_style) {
+        for (bad, good) in [
+            ("Studio photograph portrait", "Character illustration portrait"),
+            ("Studio photograph", "Character illustration"),
+            ("Wide eye-level establishing photograph", "Wide eye-level establishing 2D animation frame"),
+            ("establishing photograph", "establishing illustration"),
+            ("Photorealistic three-quarter eye-level photo", "Three-quarter eye-level illustration"),
+            ("three-quarter eye-level photo", "three-quarter eye-level illustration"),
+            ("photorealistic film still", "2D animation frame"),
+            ("photorealistic", "stylized illustration"),
+            ("photograph", "illustration"),
+            ("photo", "illustration"),
+        ] {
+            s = replace_case_insensitive(&s, bad, good);
+        }
+    }
+
+    if description_has_non_standing_pose(ru_source) {
+        for pose_phrase in [
+            "standing in a neutral relaxed pose with feet firmly on the floor",
+            "standing in a relaxed pose with feet firmly on the floor",
+            "with feet firmly on the floor",
+            "neutral relaxed standing pose and",
+            "neutral relaxed standing pose,",
+            "neutral relaxed standing pose",
+            "standing pose,",
+            "standing pose",
+        ] {
+            s = replace_case_insensitive(&s, pose_phrase, "");
+        }
+    }
+
+    while s.contains("  ") {
+        s = s.replace("  ", " ");
+    }
+    s.replace(" ,", ",")
+        .replace(" .", ".")
+        .replace(",,", ",")
+        .replace("..", ".")
+        .trim()
+        .trim_end_matches(',')
+        .trim()
+        .to_string()
 }
 
 /// Sanitize Bible image generation prompts according to Lira rules (`negative_prompt: None`):
@@ -2189,17 +2302,35 @@ pub fn plan_music_video_time_slots(
             let section_name = section_at_time(analysis, cur + actual_dur * 0.5);
             let energy_avg = avg_energy_in_range(analysis, cur, slot_end);
 
-            slots.push(MusicVideoTimeSlot {
-                slot_index: idx,
-                start_sec: cur,
-                end_sec: slot_end,
-                snapped_duration_sec: snap_to_allowed_u32(actual_dur),
-                target_duration_sec: actual_dur,
-                vocal_active,
-                section_name,
-                lyrics_hint,
-                energy_avg,
-            });
+            if actual_dur < 2.0 && !slots.is_empty() {
+                if let Some(prev) = slots.last_mut() {
+                    prev.end_sec = slot_end;
+                    prev.target_duration_sec += actual_dur;
+                    prev.snapped_duration_sec = snap_to_allowed_u32(prev.target_duration_sec);
+                    if vocal_active {
+                        prev.vocal_active = true;
+                    }
+                    if !lyrics_hint.trim().is_empty() {
+                        if prev.lyrics_hint.trim().is_empty() {
+                            prev.lyrics_hint = lyrics_hint;
+                        } else if !prev.lyrics_hint.contains(lyrics_hint.trim()) {
+                            prev.lyrics_hint = format!("{} {}", prev.lyrics_hint.trim(), lyrics_hint.trim());
+                        }
+                    }
+                }
+            } else {
+                slots.push(MusicVideoTimeSlot {
+                    slot_index: idx,
+                    start_sec: cur,
+                    end_sec: slot_end,
+                    snapped_duration_sec: snap_to_allowed_u32(actual_dur),
+                    target_duration_sec: actual_dur,
+                    vocal_active,
+                    section_name,
+                    lyrics_hint,
+                    energy_avg,
+                });
+            }
             break;
         }
 
@@ -3073,6 +3204,7 @@ pub async fn break_film_into_shots(
             } else {
                 hardened_prompt
             };
+            s_shot.prompt_en = crate::workflows_director::sanitize_director_prompt_en_leaks(&s_shot.prompt_en);
             s_shot.camera_move =
                 normalize_shot_camera_for_lookbook(s_shot.camera_move, &project.lookbook_camera);
 
@@ -3218,7 +3350,7 @@ pub async fn break_music_clip_into_shots(
                     shot_type: st.to_string(),
                     prompt_en: prompt,
                     prompt_ru: if slot.lyrics_hint.is_empty() {
-                        format!("{} (энергия {:.0}%)", slot.section_name, slot.energy_avg * 100.0)
+                        "Атмосферный музыкальный план в ритме трека.".to_string()
                     } else {
                         slot.lyrics_hint.clone()
                     },
@@ -3288,6 +3420,7 @@ pub async fn break_music_clip_into_shots(
                 Some(shot.lyrics_line.trim().to_string())
             };
 
+            shot.prompt_en = crate::workflows_director::sanitize_director_prompt_en_leaks(&shot.prompt_en);
             shot.camera_move =
                 normalize_shot_camera_for_lookbook(shot.camera_move, &project.lookbook_camera);
             let scene = raw_shot_to_director_scene(
@@ -4083,5 +4216,80 @@ mod tests {
             "expected cut near 6.0s, got {}",
             slots[0].end_sec
         );
+    }
+
+    #[test]
+    fn test_plan_music_video_time_slots_merges_micro_tail_under_2s() {
+        let mut analysis = crate::director::DirectorMusicAnalysis::default();
+        analysis.duration_sec = 11.0;
+        analysis.bpm = 120.0;
+        let slots = plan_music_video_time_slots(&analysis, 0.0, 11.0);
+        assert!(!slots.is_empty());
+        for s in &slots {
+            assert!(
+                s.target_duration_sec >= 2.0,
+                "slot {} too short: {}",
+                s.slot_index,
+                s.target_duration_sec
+            );
+        }
+        let sum_dur: f64 = slots.iter().map(|s| s.target_duration_sec).sum();
+        assert!((sum_dur - 11.0).abs() < 1e-6);
+    }
+
+    #[test]
+    fn test_sanitize_bible_references_auto_populates_mentioned_props() {
+        let bible = vec![
+            DirectorBibleAsset {
+                id: "char_1".into(),
+                kind: BibleAssetKind::Character,
+                name: "Аня".into(),
+                handle: "@char_1".into(),
+                description_ru: String::new(),
+                description_en: String::new(),
+                image_paths: vec!["c1.png".into()],
+                character_card_id: None,
+                acting_notes_ru: String::new(),
+                voice_prompt_en: String::new(),
+            },
+            DirectorBibleAsset {
+                id: "prop_key".into(),
+                kind: BibleAssetKind::Prop,
+                name: "Ключ".into(),
+                handle: "@prop_1".into(),
+                description_ru: String::new(),
+                description_en: String::new(),
+                image_paths: vec!["p1.png".into()],
+                character_card_id: None,
+                acting_notes_ru: String::new(),
+                voice_prompt_en: String::new(),
+            },
+        ];
+        let mut shots = vec![RawPlannedShot {
+            prompt_en: "Close-up of @char_1 holding @prop_1 under warm light.".into(),
+            character_ids: vec!["char_1".into()],
+            prop_ids: vec![], // LLM forgot to populate prop_ids
+            ..Default::default()
+        }];
+        let _ = sanitize_bible_references(&mut shots, &bible);
+        assert_eq!(shots[0].prop_ids, vec!["prop_key"]);
+    }
+
+    #[test]
+    fn test_sanitize_bible_image_prompt_with_style_anime_and_sitting_pose() {
+        let raw = "Studio photograph portrait of a woman in style. Neutral relaxed standing pose and calm neutral expression, with feet firmly on the floor, photorealistic.";
+        let out = sanitize_bible_image_prompt_with_style(
+            raw,
+            BibleAssetKind::Character,
+            "2D anime illustration",
+            "Девушка сидит на полу в комнате",
+        );
+        let low = out.to_lowercase();
+        assert!(!low.contains("photograph"));
+        assert!(!low.contains("photorealistic"));
+        assert!(!low.contains("in style."));
+        assert!(!low.contains("standing pose"));
+        assert!(!low.contains("feet firmly"));
+        assert!(low.contains("illustration"));
     }
 }

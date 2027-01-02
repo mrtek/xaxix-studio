@@ -86,6 +86,7 @@ const MIGRATED_FILES = [
   "src/components/assistant/AssistantMarkdown.tsx",
   "src/components/assistant/AssistantView.tsx",
   "src/components/SupportModal.tsx",
+  "src/components/UpdateModal.tsx",
 ];
 
 const CYRILLIC_RE = /[А-Яа-яЁё]/;

@@ -223,9 +223,19 @@ export const DirectorSettingsPanel: React.FC<DirectorSettingsPanelProps> = ({
             <button
               type="button"
               disabled={disabled}
-              onClick={() =>
-                onUpdateProject({ draft_mode: false, steps: null, resolution_tier: "hd" })
-              }
+              onClick={() => {
+                if (activeResolution === "fast") {
+                  onUpdateProject({
+                    draft_mode: false,
+                    steps: null,
+                    resolution_tier: "standard",
+                    use_latent_upscale: true,
+                    upscale_mode: project.upscale_mode || "latent_2x",
+                  });
+                } else {
+                  onUpdateProject({ draft_mode: false, steps: null, resolution_tier: "hd" });
+                }
+              }}
               className={`inline-flex items-center justify-center gap-1 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
                 !isDraft
                   ? "bg-brand-input text-brand-accent border border-brand-accent/40"
@@ -240,6 +250,27 @@ export const DirectorSettingsPanel: React.FC<DirectorSettingsPanelProps> = ({
             {t("director.settings.actualSummaryPrefix")} <span className="text-brand-text">{activeResolutionLabel}</span> ·{" "}
             <span className="text-brand-text">{t("director.settings.stepsUnit", { n: activeSteps })}</span>
           </div>
+          {!isDraft && activeResolution === "fast" && !project.use_latent_upscale && (
+            <div className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/40 space-y-1.5">
+              <div className="text-[10px] font-semibold text-amber-300 leading-snug">
+                {t("director.settings.finalFastWarn")}
+              </div>
+              <button
+                type="button"
+                disabled={disabled}
+                onClick={() =>
+                  onUpdateProject({
+                    resolution_tier: "standard",
+                    use_latent_upscale: true,
+                    upscale_mode: project.upscale_mode || "latent_2x",
+                  })
+                }
+                className="px-2 py-1 rounded-md bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-amber-200 text-[10px] font-bold cursor-pointer disabled:opacity-50"
+              >
+                {t("director.settings.finalFastFixBtn")}
+              </button>
+            </div>
+          )}
         </section>
 
         {/* 2. Base Video Model */}

@@ -156,8 +156,20 @@ export const Step2ProjectBible: React.FC<Step2ProjectBibleProps> = ({
 
   const addAsset = (kind: BibleAssetKind) => {
     const prefix = kind === "character" ? "char" : kind === "location" ? "loc" : "prop";
-    const num = assets.filter((a) => a.kind === kind).length + 1;
-    const id = `${prefix}_${Date.now().toString(36).slice(-4)}`;
+    const pattern = new RegExp(`^@?${prefix}_(\\d+)$`, "i");
+    let maxIdx = 0;
+    for (const a of assets) {
+      const hMatch = (a.handle || "").trim().match(pattern);
+      if (hMatch) {
+        maxIdx = Math.max(maxIdx, parseInt(hMatch[1], 10));
+      }
+      const idMatch = (a.id || "").trim().match(pattern);
+      if (idMatch) {
+        maxIdx = Math.max(maxIdx, parseInt(idMatch[1], 10));
+      }
+    }
+    const num = maxIdx + 1;
+    const id = `${prefix}_${Date.now().toString(36).slice(-4)}_${num}`;
     const newAsset: DirectorBibleAsset = {
       id,
       kind,

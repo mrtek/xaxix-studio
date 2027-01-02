@@ -2197,6 +2197,56 @@ export async function openExternalUrl(url: string): Promise<void> {
   }
 }
 
+export interface UpdateCheckResult {
+  update_available: boolean;
+  current_version: string;
+  latest_version: string;
+  tag_name: string;
+  release_name: string;
+  release_notes: string;
+  html_url: string;
+  published_at: string;
+  is_prerelease: boolean;
+  installer_name: string | null;
+  installer_url: string | null;
+  installer_size: number | null;
+  checksums_url: string | null;
+}
+
+export interface UpdateDownloadProgress {
+  downloaded_bytes: number;
+  total_bytes: number;
+  stage: "downloading" | "verifying" | "launching" | string;
+}
+
+export async function checkForUpdates(includePrereleases: boolean): Promise<UpdateCheckResult> {
+  const { invoke } = await import("@tauri-apps/api/core");
+  return invoke<UpdateCheckResult>("check_for_updates", { includePrereleases });
+}
+
+export async function downloadAndInstallUpdate(
+  installerUrl: string,
+  installerName: string,
+  checksumsUrl: string | null
+): Promise<void> {
+  const { invoke } = await import("@tauri-apps/api/core");
+  return invoke<void>("download_and_install_update", {
+    installerUrl,
+    installerName,
+    checksumsUrl,
+  });
+}
+
+export async function onUpdateDownloadProgress(
+  callback: (progress: UpdateDownloadProgress) => void
+): Promise<() => void> {
+  if (!isTauri()) return () => {};
+  const { listen } = await import("@tauri-apps/api/event");
+  return listen<UpdateDownloadProgress>("update-download-progress", (ev) => {
+    callback(ev.payload);
+  });
+}
+
 export async function getAssetGenerationConfig(
   assetPath: string
 ): Promise<GenerationSidecarConfig | null> {

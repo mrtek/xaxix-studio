@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { AppView, MainSection } from "../types/prompt";
 import { SystemSpecs } from "../types/hardware";
-import { getAppDisplayVersion } from "../utils/tauri";
+import { getAppDisplayVersion, UpdateCheckResult } from "../utils/tauri";
 import { useI18n } from "../i18n";
 import {
   LAYOUT_STORAGE_KEYS,
@@ -35,6 +35,8 @@ interface SidebarProps {
   specs: SystemSpecs | null;
   isGenerationBusy?: boolean;
   onOpenSupport: () => void;
+  availableUpdate?: UpdateCheckResult | null;
+  onOpenUpdateModal?: () => void;
 }
 
 import pkg from "../../package.json";
@@ -48,6 +50,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   specs: _specs,
   isGenerationBusy = false,
   onOpenSupport,
+  availableUpdate = null,
+  onOpenUpdateModal,
 }) => {
   const { lang, setLang, t } = useI18n();
   const [appVersion, setAppVersion] = useState<string>(FALLBACK_APP_VERSION);
@@ -260,15 +264,29 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* Release Version Display */}
         <div
-          className="pt-0.5 pb-1 text-center text-[11px] text-brand-muted/75 font-mono tracking-tight select-none"
+          className="pt-0.5 pb-1 text-center text-[11px] text-brand-muted/75 font-mono tracking-tight select-none space-y-1"
           title={`XAXiX Studio ${appVersion}`}
         >
           {isCollapsed ? (
             <span className="text-brand-accent/90 font-bold text-[10px]">{shortVersion}</span>
           ) : (
-            <>
+            <div>
               XAXiX Studio <span className="text-brand-accent/90 font-bold">{appVersion}</span>
-            </>
+            </div>
+          )}
+          {availableUpdate?.update_available && onOpenUpdateModal && (
+            <button
+              type="button"
+              onClick={onOpenUpdateModal}
+              title={t("shell.sidebar.updateBadgeTooltip")}
+              className={`inline-flex items-center justify-center rounded-full bg-brand-accent/15 hover:bg-brand-accent/25 border border-brand-accent/50 text-brand-accent font-sans font-bold transition-colors cursor-pointer ${
+                isCollapsed ? "px-1.5 py-0.5 text-[9px]" : "px-2 py-0.5 text-[10px]"
+              }`}
+            >
+              {isCollapsed
+                ? "↑"
+                : t("shell.sidebar.updateBadge", { version: availableUpdate.latest_version })}
+            </button>
           )}
         </div>
       </div>

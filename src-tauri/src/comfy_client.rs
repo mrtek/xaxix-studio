@@ -162,6 +162,41 @@ impl ComfyClient {
         }
     }
 
+    /// Retry checking if ComfyUI HTTP server is responsive (tolerates brief GC/model-unload pauses).
+    pub async fn wait_until_available(&self, max_attempts: u32, delay_ms: u64) -> bool {
+        let attempts = max_attempts.max(1);
+        let url = format!("{}/system_stats", self.base_url);
+        for attempt in 0..attempts {
+            if let Ok(resp) = self
+                .client
+                .get(&url)
+                .timeout(Duration::from_millis(3000))
+                .send()
+                .await
+            {
+                if resp.status().is_success() {
+                    return true;
+                }
+            }
+            if attempt + 1 < attempts {
+                tokio::time::sleep(Duration::from_millis(delay_ms)).await;
+            }
+        }
+        false
+    }
+
+    /// Best-effort `POST /history {"clear": true}` so long batches don't accumulate history in RAM.
+    pub async fn clear_history(&self) {
+        let url = format!("{}/history", self.base_url);
+        let _ = self
+            .client
+            .post(&url)
+            .timeout(Duration::from_secs(4))
+            .json(&json!({ "clear": true }))
+            .send()
+            .await;
+    }
+
     /// POST /prompt: submit workflow JSON graph with a client_id
     pub async fn queue_prompt(
         &self,

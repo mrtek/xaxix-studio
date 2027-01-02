@@ -53,6 +53,7 @@ import {
   pickWorkspaceFolder,
   saveCivitaiKey,
   downloadSingleComponent,
+  UpdateCheckResult,
   getAppDisplayVersion,
   getComponentsStatus,
   getDevApiStatus,
@@ -188,6 +189,16 @@ interface SettingsViewProps {
   onWatermarkConfigChange?: (next: WatermarkConfig) => void;
   isQwen21Installed?: boolean;
   onOpenSupport?: () => void;
+  updateCheckOnStartup?: boolean;
+  onToggleUpdateCheckOnStartup?: (next: boolean) => void;
+  updateIncludePrereleases?: boolean;
+  onToggleUpdateIncludePrereleases?: (next: boolean) => void;
+  availableUpdate?: UpdateCheckResult | null;
+  isCheckingUpdate?: boolean;
+  updateCheckStatus?: "idle" | "up_to_date" | "available" | "error";
+  updateCheckError?: string | null;
+  onCheckUpdatesManual?: () => void;
+  onOpenUpdateModal?: () => void;
 }
 
 export const SettingsView: React.FC<SettingsViewProps> = ({
@@ -203,6 +214,16 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   onWatermarkConfigChange,
   isQwen21Installed = false,
   onOpenSupport,
+  updateCheckOnStartup = true,
+  onToggleUpdateCheckOnStartup,
+  updateIncludePrereleases = true,
+  onToggleUpdateIncludePrereleases,
+  availableUpdate = null,
+  isCheckingUpdate = false,
+  updateCheckStatus = "idle",
+  updateCheckError = null,
+  onCheckUpdatesManual,
+  onOpenUpdateModal,
 }) => {
   const { lang, setLang, t } = useI18n();
   const [activeTab, setActiveTab] = useState<SettingsTab>(initialTab);
@@ -1762,6 +1783,99 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 </button>
               </div>
               )}
+            </section>
+
+            {/* Updates */}
+            <section className="bg-brand-card p-5 rounded-xl border border-brand-border space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="space-y-0.5">
+                  <h3 className="text-sm font-bold text-white flex items-center space-x-2">
+                    <RefreshCw className={`w-4 h-4 text-brand-accent shrink-0 ${isCheckingUpdate ? "animate-spin" : ""}`} />
+                    <span>{t("settings.updatesTitle")}</span>
+                  </h3>
+                  <p className="text-[11px] text-brand-muted font-mono">
+                    {t("settings.updatesCurrentVersion")} <span className="text-white font-semibold">{appVersion}</span>
+                  </p>
+                </div>
+                {onCheckUpdatesManual && (
+                  <button
+                    type="button"
+                    disabled={isCheckingUpdate}
+                    onClick={onCheckUpdatesManual}
+                    className="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-brand-input hover:bg-brand-border text-white border border-brand-border text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 text-brand-accent shrink-0 ${isCheckingUpdate ? "animate-spin" : ""}`} />
+                    <span>{isCheckingUpdate ? t("settings.updatesChecking") : t("settings.updatesCheckBtn")}</span>
+                  </button>
+                )}
+              </div>
+
+              {updateCheckStatus === "up_to_date" && (
+                <div className="text-xs text-emerald-400 font-medium">
+                  {t("settings.updatesUpToDate")}
+                </div>
+              )}
+              {updateCheckStatus === "available" && availableUpdate && (
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-brand-accent/10 border border-brand-accent/40 px-3 py-2 text-xs">
+                  <span className="text-brand-accent font-semibold">
+                    {t("settings.updatesAvailable", { version: availableUpdate.latest_version })}
+                  </span>
+                  {onOpenUpdateModal && (
+                    <button
+                      type="button"
+                      onClick={onOpenUpdateModal}
+                      className="px-3 py-1 rounded-md bg-brand-accent hover:bg-brand-accent-hover text-black text-[11px] font-bold cursor-pointer"
+                    >
+                      {t("settings.updatesOpenBtn")}
+                    </button>
+                  )}
+                </div>
+              )}
+              {updateCheckStatus === "error" && updateCheckError && (
+                <div className="text-xs text-rose-400 break-words">
+                  {t("settings.updatesErrorPrefix")} {updateCheckError}
+                </div>
+              )}
+
+              <div className="space-y-2.5 pt-2 border-t border-brand-border/60">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs text-brand-text">{t("settings.updatesCheckOnStartup")}</span>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={updateCheckOnStartup}
+                    onClick={() => onToggleUpdateCheckOnStartup?.(!updateCheckOnStartup)}
+                    className={`relative inline-flex h-5 w-10 items-center rounded-full transition-colors cursor-pointer ${
+                      updateCheckOnStartup ? "bg-brand-accent" : "bg-brand-input border border-brand-border"
+                    }`}
+                  >
+                    <span
+                      className={`inline-block h-3.5 w-3.5 transform rounded-full transition-transform ${
+                        updateCheckOnStartup ? "translate-x-5 bg-black" : "translate-x-1 bg-brand-muted"
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs text-brand-text">{t("settings.updatesIncludePrereleases")}</span>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={updateIncludePrereleases}
+                    onClick={() => onToggleUpdateIncludePrereleases?.(!updateIncludePrereleases)}
+                    className={`relative inline-flex h-5 w-10 items-center rounded-full transition-colors cursor-pointer ${
+                      updateIncludePrereleases ? "bg-brand-accent" : "bg-brand-input border border-brand-border"
+                    }`}
+                  >
+                    <span
+                      className={`inline-block h-3.5 w-3.5 transform rounded-full transition-transform ${
+                        updateIncludePrereleases ? "translate-x-5 bg-black" : "translate-x-1 bg-brand-muted"
+                      }`}
+                    />
+                  </button>
+                </div>
+              </div>
             </section>
 
             {/* About & Voluntary Support */}

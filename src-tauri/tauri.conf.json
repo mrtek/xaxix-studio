@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "XAXiX Studio",
-  "version": "0.1.51-beta",
+  "version": "0.1.52-beta",
   "identifier": "com.xaxix.studio",
   "build": {
     "frontendDist": "../dist",

@@ -56,6 +56,8 @@ export const shell = {
     langToggleTooltip: "Язык интерфейса: Русский / English",
     support: "Поддержать",
     supportTooltip: "Добровольно поддержать разработку XAXiX Studio",
+    updateBadge: "Доступна v{version}",
+    updateBadgeTooltip: "Нажмите, чтобы посмотреть изменения и установить обновление",
   },
   console: {
     defaultStatus: "Система XAXiX Studio готова к работе",

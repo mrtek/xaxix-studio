@@ -421,8 +421,12 @@ export const DirectorWorkspace: React.FC<DirectorWorkspaceProps> = ({
 
   useEffect(() => {
     checkStatus();
+  }, [checkStatus]);
+
+  useEffect(() => {
+    if (projectRef.current) return;
     loadInitialProject();
-  }, [checkStatus, loadInitialProject]);
+  }, [workspacePath, loadInitialProject]);
 
   useEffect(() => {
     let cancelled = false;
@@ -1102,20 +1106,32 @@ export const DirectorWorkspace: React.FC<DirectorWorkspaceProps> = ({
   };
 
   const handleRenderAll = async () => {
-    if (!project) return;
+    const current = projectRef.current;
+    if (!current) return;
+    const pid = current.id;
     setIsRenderingAll(true);
     setProjectError(null);
     try {
-      await flushSave(project);
-      await renderDirectorProject(workspacePath, project.id);
-      const refreshed = await getDirectorProject(workspacePath, project.id);
-      setProjectSynced(refreshed);
+      await flushSave(current);
+      await renderDirectorProject(workspacePath, pid);
+      const refreshed = await getDirectorProject(workspacePath, pid);
+      if (projectRef.current?.id === pid) {
+        setProjectSynced(refreshed);
+      }
       log(t("director.workspace.allScenesRendered"), "info");
     } catch (e: unknown) {
       const msg = formatTauriError(e, t("director.workspace.errRenderAll"));
       setProjectError(msg);
       log(msg, "error");
       void appendClientLog("error", "director", `[render_all] ${msg}`);
+      try {
+        const refreshed = await getDirectorProject(workspacePath, pid);
+        if (projectRef.current?.id === pid) {
+          setProjectSynced(refreshed);
+        }
+      } catch {
+        // ignore refresh failure after batch error
+      }
     } finally {
       setIsRenderingAll(false);
       setRenderProgress(null);
@@ -1132,16 +1148,25 @@ export const DirectorWorkspace: React.FC<DirectorWorkspaceProps> = ({
   };
 
   const handleAssemble = async () => {
-    if (!project) return;
+    const current = projectRef.current;
+    if (!current) return;
+    const pid = current.id;
     setIsAssembling(true);
     setProjectError(null);
     try {
-      await flushSave(project);
+      await flushSave(current);
       const applyWm = Boolean(
         watermarkConfig?.enabled_by_default && isWatermarkConfigured(watermarkConfig)
       );
-      const outPath = await assembleDirectorVideo(workspacePath, project.id, applyWm);
-      setProjectSynced((prev) => (prev ? { ...prev, assembled_video_path: outPath } : prev));
+      const outPath = await assembleDirectorVideo(workspacePath, pid, applyWm);
+      try {
+        const fresh = await getDirectorProject(workspacePath, pid);
+        if (projectRef.current?.id === pid) {
+          setProjectSynced(fresh);
+        }
+      } catch {
+        setProjectSynced((prev) => (prev ? { ...prev, assembled_video_path: outPath } : prev));
+      }
       log(t("director.workspace.assembled", { path: outPath }), "info");
     } catch (e: unknown) {
       setProjectError(formatTauriError(e, t("director.workspace.errAssemble")));

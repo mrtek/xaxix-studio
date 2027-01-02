@@ -321,6 +321,26 @@ export const Step3StoryboardAndShoot: React.FC<Step3StoryboardAndShootProps> = (
             </button>
           )}
 
+          {!project.draft_mode &&
+            project.resolution_tier === "fast" &&
+            !project.use_latent_upscale && (
+              <button
+                type="button"
+                disabled={disabled || isRenderingAll}
+                onClick={() =>
+                  onUpdateProject({
+                    resolution_tier: "standard",
+                    use_latent_upscale: true,
+                    upscale_mode: project.upscale_mode || "latent_2x",
+                  })
+                }
+                title={t("director.settings.finalFastWarn")}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/50 text-amber-300 text-[11px] font-bold cursor-pointer disabled:opacity-50"
+              >
+                <span>{t("director.step3.finalFastBadge")}</span>
+              </button>
+            )}
+
           <button
             type="button"
             disabled={disabled || isRenderingAll || isGeneratingAllKeyframes || totalShots === 0}

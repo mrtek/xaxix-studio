@@ -4,7 +4,7 @@
 
 **Local Desktop Studio for AI Image & Video Generation**
 
-[![Version](https://img.shields.io/badge/version-0.1.51--beta-FFA31A?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.1.52--beta-FFA31A?style=flat-square)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-1B1B1B?style=flat-square)](#system-requirements)
 [![Stack](https://img.shields.io/badge/stack-Tauri%202%20%2B%20Rust%20%2B%20React-1B1B1B?style=flat-square)](#building-from-source)
 [![License](https://img.shields.io/badge/license-Open%20Source%20%2B%20RAIL-1B1B1B?style=flat-square)](LICENSE)
@@ -80,10 +80,11 @@
 1. Download the latest `XAXiX Studio` NSIS installer (`.exe`) and its `SHA-256` checksum from the Releases page.
 2. Verify the installer hash (PowerShell):
    ```powershell
-   Get-FileHash .\XAXiX_Studio_v0.1.51_beta.exe -Algorithm SHA256
+   Get-FileHash .\XAXiX_Studio_v0.1.52_beta.exe -Algorithm SHA256
    ```
 3. Run the installer (per-user install, supports English and Russian).
 4. Launch **XAXiX Studio**, choose the recommended workspace folder (e.g. `G:\XAXiX_Workspace\`), and click to install the core backends and models for your GPU profile.
+5. **Updates:** built-in GitHub Releases checker (**Settings → General → Updates**, with optional `Pre-release` notifications and `SHA256SUMS.txt` verification before launching the installer).
 
 ### Option 2: Building from Source
 

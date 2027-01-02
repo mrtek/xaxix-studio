@@ -2078,11 +2078,66 @@ pub fn assemble_director_video(workspace_path: &str, project_id: &str) -> Result
         eprintln!("[Director] WARN: failed to register assembled video in gallery: {e}");
     }
 
-    // 8. Update project state
+    // 8. Update project state (initialize timeline if empty so assembled projects never save timeline: null)
+    if project.timeline.as_ref().map_or(true, |tl| tl.clips.is_empty()) {
+        project.timeline = Some(build_default_timeline_from_project(&project));
+    }
     project.assembled_video_path = Some(out_str.clone());
     save_director_project(workspace_path, project)?;
 
     Ok(out_str)
+}
+
+/// Builds a default `DirectorTimeline` from the project's sorted scenes and existing active takes,
+/// initializing audio range config from `resolve_assembly_music_range`.
+pub fn build_default_timeline_from_project(project: &DirectorProject) -> DirectorTimeline {
+    let mut sorted_scenes = project.scenes.clone();
+    sorted_scenes.sort_by_key(|s| s.order);
+
+    let mut clips: Vec<TimelineClip> = Vec::new();
+    for scene in &sorted_scenes {
+        let chosen_take = if let Some(ref active_id) = scene.active_take_id {
+            scene.takes.iter().find(|t| &t.id == active_id)
+        } else {
+            scene.takes.last()
+        };
+        if let Some(take) = chosen_take {
+            let p = Path::new(&take.video_path);
+            if p.exists() {
+                let transition_after = if project.project_mode == ProjectMode::MusicClip
+                    || matches!(
+                        scene.continuity_mode,
+                        ContinuityMode::Context
+                            | ContinuityMode::ContextDrift
+                            | ContinuityMode::Extend
+                    ) {
+                    TransitionKind::Cut
+                } else {
+                    TransitionKind::Crossfade
+                };
+                clips.push(TimelineClip {
+                    id: format!("clip_{}_{}", scene.id, take.id),
+                    scene_id: scene.id.clone(),
+                    take_id: take.id.clone(),
+                    title: scene.title.clone(),
+                    trim_in_sec: 0.0,
+                    trim_out_sec: None,
+                    muted: false,
+                    transition_after,
+                    transition_after_sec: project.transition_sec,
+                });
+            }
+        }
+    }
+
+    let (music_start_sec, music_end_sec) = resolve_assembly_music_range(project);
+    let audio = TimelineAudioConfig {
+        music_offset_sec: music_start_sec,
+        music_trim_end_sec: music_end_sec,
+        ..TimelineAudioConfig::default()
+    };
+
+    DirectorTimeline { clips, audio }
 }
 
 #[cfg(test)]
@@ -3214,5 +3269,151 @@ mod tests {
         assert!(joined.contains("xfade=transition=fade:duration=0.400"), "normal clips must crossfade 0.4s");
         assert!(joined.contains("acrossfade=d=0.400"), "audio must acrossfade 0.4s");
         assert!(joined.contains("concat=n=2:v=1:a=1"), "short clip (< 1.0s) must fall back to concat");
+    }
+
+    #[test]
+    fn test_build_default_timeline_from_project_populates_clips_and_audio() {
+        let tmp = std::env::temp_dir().join(format!("xaxix_tl_test_{}", fastrand_u32()));
+        let _ = fs::create_dir_all(&tmp);
+        let v1 = tmp.join("s1.mp4");
+        let v2 = tmp.join("s2.mp4");
+        fs::write(&v1, b"fake1").unwrap();
+        fs::write(&v2, b"fake2").unwrap();
+
+        let mut project = DirectorProject {
+            id: "proj_tl".to_string(),
+            title: "TL Test".to_string(),
+            aspect_ratio: "16:9".to_string(),
+            global_audio_path: None,
+            audio_track_kind: None,
+            audio_mode: AudioMode::GlobalMusicOnly,
+            use_latent_upscale: false,
+            global_loras: vec![],
+            scenes: vec![
+                DirectorScene {
+                    id: "s2".to_string(),
+                    order: 2,
+                    title: "Scene 2".to_string(),
+                    prompt_raw: "".to_string(),
+                    prompt_en: "".to_string(),
+                    duration_sec: 5,
+                    target_duration_sec: None,
+                    mode: SceneMode::Ref2va,
+                    continuity_mode: ContinuityMode::Shot,
+                    shot_type: ShotType::Story,
+                    takes: vec![DirectorTake {
+                        id: "t2".to_string(),
+                        scene_id: "s2".to_string(),
+                        video_path: v2.to_string_lossy().to_string(),
+                        seed: 2,
+                        duration_sec: 5,
+                        created_at: "".to_string(),
+                        thumbnail_path: None,
+                        is_draft: false,
+                        actual_duration_sec: Some(5.0),
+                    }],
+                    active_take_id: Some("t2".to_string()),
+                    character_ids: vec![],
+                    location_id: None,
+                    prop_ids: vec![],
+                    reference_assets: vec![],
+                    audio_clip_path: None,
+                    audio_start_sec: None,
+                    audio_end_sec: None,
+                    lyrics_line: None,
+                    seed: None,
+                    loras: vec![],
+                    scene_group: None,
+                    scene_group_title: None,
+                    prompt_ru: None,
+                    shot_mood: None,
+                    shot_size: None,
+                    camera_move: None,
+                    speaker_id: None,
+                    keyframe_path: None,
+                },
+                DirectorScene {
+                    id: "s1".to_string(),
+                    order: 1,
+                    title: "Scene 1".to_string(),
+                    prompt_raw: "".to_string(),
+                    prompt_en: "".to_string(),
+                    duration_sec: 5,
+                    target_duration_sec: None,
+                    mode: SceneMode::Ref2va,
+                    continuity_mode: ContinuityMode::Shot,
+                    shot_type: ShotType::Lipsync,
+                    takes: vec![DirectorTake {
+                        id: "t1".to_string(),
+                        scene_id: "s1".to_string(),
+                        video_path: v1.to_string_lossy().to_string(),
+                        seed: 1,
+                        duration_sec: 5,
+                        created_at: "".to_string(),
+                        thumbnail_path: None,
+                        is_draft: false,
+                        actual_duration_sec: Some(5.0),
+                    }],
+                    active_take_id: Some("t1".to_string()),
+                    character_ids: vec![],
+                    location_id: None,
+                    prop_ids: vec![],
+                    reference_assets: vec![],
+                    audio_clip_path: None,
+                    audio_start_sec: None,
+                    audio_end_sec: None,
+                    lyrics_line: None,
+                    seed: None,
+                    loras: vec![],
+                    scene_group: None,
+                    scene_group_title: None,
+                    prompt_ru: None,
+                    shot_mood: None,
+                    shot_size: None,
+                    camera_move: None,
+                    speaker_id: None,
+                    keyframe_path: None,
+                },
+            ],
+            created_at: "".to_string(),
+            updated_at: "".to_string(),
+            assembled_video_path: None,
+            project_mode: ProjectMode::MusicClip,
+            story_idea: "".to_string(),
+            visual_style: "".to_string(),
+            director_tone: "".to_string(),
+            script_ru: "".to_string(),
+            bible_assets: vec![],
+            draft_mode: false,
+            transition_sec: 0.0,
+            music_analysis: None,
+            clip_start_sec: Some(12.5),
+            clip_end_sec: Some(42.5),
+            timeline: None,
+            resolution_tier: Some("standard".to_string()),
+            steps: None,
+            video_base_model: None,
+            upscale_mode: None,
+            codec_opsd_mode: None,
+            use_int8_vae: None,
+            seed_locked: false,
+            base_seed: None,
+            lookbook_lighting: "".to_string(),
+            lookbook_palette: "".to_string(),
+            lookbook_camera: "".to_string(),
+            bible_image_engine: None,
+            keyframe_first_mode: false,
+        };
+
+        let tl = build_default_timeline_from_project(&project);
+        assert_eq!(tl.clips.len(), 2);
+        assert_eq!(tl.clips[0].scene_id, "s1");
+        assert_eq!(tl.clips[0].take_id, "t1");
+        assert_eq!(tl.clips[0].transition_after, TransitionKind::Cut);
+        assert_eq!(tl.clips[1].scene_id, "s2");
+        assert_eq!(tl.audio.music_offset_sec, 12.5);
+        assert_eq!(tl.audio.music_trim_end_sec, Some(42.5));
+
+        let _ = fs::remove_dir_all(&tmp);
     }
 }
